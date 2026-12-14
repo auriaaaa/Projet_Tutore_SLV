@@ -1,6 +1,6 @@
 <?php 
 
-namespace slv\app\models;
+namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
