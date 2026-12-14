@@ -16,8 +16,8 @@ INSERT INTO affectation (utilisateur_id, section_id, role) VALUES (2,1,'responsa
 INSERT INTO groupe (section_id, nom, jour, heure_debut, heure_fin) VALUES
  (1,'Débutant','mardi','18:00','19:30'), (1,'Intermédiaire','jeudi','19:00','20:30'), (1,'Expert','samedi','10:00','12:00');
 INSERT INTO adhesion_association (utilisateur_id, association_id, saison, montant) VALUES (4,1,'2026-2027',50.00);
-INSERT INTO adhesion_section (utilisateur_id, section_id, saison, statut, montant, inscrit_par_id)
- VALUES (4,1,'2026-2027','inscrit',100.00, NULL);
+INSERT INTO adhesion_section (utilisateur_id, section_id, saison, statut, montant, date_inscription, date_traitement, traite_par_id)
+ VALUES (4,1,'2026-2027','inscrit',100.00,'2026-09-10 18:00:00','2026-09-11 09:30:00',2);
 INSERT INTO adhesion_groupe (adhesion_section_id, groupe_id) VALUES (1,1),(1,2);
 INSERT INTO ligne_paiement (adhesion_association_id, montant, moyen, date_paiement) VALUES (1, 50.00, 'carte', '2026-09-12');
 INSERT INTO ligne_paiement (adhesion_section_id, montant, moyen, date_paiement, enregistre_par_id) VALUES (1, 20.00, 'cheque', '2026-09-20', 2);

@@ -16,7 +16,8 @@ $app = AppFactory::create();
 
 $app->add(TwigMiddleware::create($app, Twig::create(__DIR__ . '/../templates')));
 $app->addRoutingMiddleware();
-$app->addErrorMiddleware((bool) getenv('APP_DEBUG'), true, true);
+// Premier « true » : affiche le détail des erreurs (le site ne tourne qu'en local)
+$app->addErrorMiddleware(true, true, true);
 
 (require __DIR__ . '/routes.php')($app);
 

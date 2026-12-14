@@ -4,13 +4,12 @@ services:
   app:
     build: build
     # Même utilisateur que sur la machine, pour que vendor/ n'appartienne pas à root
-    user: "${UTILISATEUR_ID:-1000}:${GROUPE_ID:-1000}"
+    user: "1000:1000"
     ports:
       - "${PORT_SITE:-8000}:80"
     volumes:
       - .:/var/www/html
     environment:
-      APP_DEBUG: ${APP_DEBUG:-1}
       DB_HOST: db
       DB_NAME: ${DB_NAME:-slv}
       DB_USER: ${DB_USER:-slv}
@@ -23,7 +22,7 @@ services:
   # --poll : pour que les modifications soient aussi détectées sous Windows et Mac
   sass:
     image: node:24-alpine
-    user: "${UTILISATEUR_ID:-1000}:${GROUPE_ID:-1000}"
+    user: "1000:1000"
     working_dir: /app
     command: npx --yes sass@1 --watch --poll --no-source-map scss:public/css
     environment:

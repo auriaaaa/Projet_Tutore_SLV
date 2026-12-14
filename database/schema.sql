@@ -167,8 +167,10 @@ CREATE TABLE adhesion_association (
 -- inscrite par un encadrant, elle reste « en_attente ».
 -- Pas de suppression : la désinscription garde l'historique et les paiements.
 -- (le paiement n'intervient pas dans le statut)
--- uq_adh_section : une seule ligne par personne, section et saison. Refaire une demande
--- après un refus ou une désinscription repasse donc la même ligne à « en_attente ».
+-- Chaque changement de statut a sa date :
+--   date_inscription (envoi), date_traitement (acceptation ou refus), date_desinscription
+-- Refaire une demande après un refus ou une désinscription crée une NOUVELLE ligne :
+-- l'ancienne garde son statut et ses dates.
 -- ---------------------------------------------------------------
 CREATE TABLE adhesion_section (
   id             INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -179,15 +181,24 @@ CREATE TABLE adhesion_section (
   montant        DECIMAL(8,2) NOT NULL,          -- montant de la section au moment de l'inscription
   date_inscription    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   inscrit_par_id      INT UNSIGNED NULL,         -- NULL = la personne s'est inscrite elle-même
+  date_traitement     DATETIME NULL,             -- acceptation ou refus (NULL tant que la demande est en attente)
+  traite_par_id       INT UNSIGNED NULL,         -- responsable (ou administrateur) qui a accepté ou refusé
   date_desinscription DATETIME NULL,
   desinscrit_par_id   INT UNSIGNED NULL,         -- responsable ou encadrant (ou la personne elle-même)
+  -- Calculée par MariaDB, ne jamais l'écrire : 1 si la demande est en attente ou acceptée, sinon NULL.
+  -- Une clé unique ignore les NULL : plusieurs refus possibles, mais une seule adhésion en cours.
+  en_cours            TINYINT(1) AS (IF(statut IN ('en_attente','inscrit'), 1, NULL)) PERSISTENT,
   PRIMARY KEY (id),
-  UNIQUE KEY uq_adh_section (utilisateur_id, section_id, saison),
+  UNIQUE KEY uq_adh_section_en_cours (utilisateur_id, section_id, saison, en_cours),
   CONSTRAINT fk_adhsec_utilisateur FOREIGN KEY (utilisateur_id) REFERENCES utilisateur (id),
   CONSTRAINT fk_adhsec_section     FOREIGN KEY (section_id)     REFERENCES section (id),
   CONSTRAINT fk_adhsec_inscrit_par    FOREIGN KEY (inscrit_par_id)    REFERENCES utilisateur (id),
+  CONSTRAINT fk_adhsec_traite_par     FOREIGN KEY (traite_par_id)     REFERENCES utilisateur (id),
   CONSTRAINT fk_adhsec_desinscrit_par FOREIGN KEY (desinscrit_par_id) REFERENCES utilisateur (id),
-  CHECK (montant >= 0)
+  CHECK (montant >= 0),
+  -- Pas de changement de statut sans sa date
+  CONSTRAINT ck_adhsec_date_traitement     CHECK ((statut = 'en_attente') = (date_traitement IS NULL)),
+  CONSTRAINT ck_adhsec_date_desinscription CHECK ((statut = 'desinscrit') = (date_desinscription IS NOT NULL))
 ) ENGINE=InnoDB;
 
 -- Table pivot : groupes choisis dans le formulaire (plusieurs possibles)
