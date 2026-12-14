@@ -22,4 +22,14 @@ class Groupe extends Model
     {
         return $this->belongsTo(Section::class, 'section_id');
     }
+
+    public function adhesions()
+    {
+        return $this->belongsToMany(
+            AdhesionSection::class,
+            'adhesion_groupe',      // table pivot
+            'groupe_id',            // clé de ce modèle dans le pivot
+            'adhesion_section_id'   // clé de l'autre modèle dans le pivot
+        );
+    }
 }
