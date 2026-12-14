@@ -12,6 +12,10 @@ class Categorie extends Model {
     protected $keyType = 'int';
     public $timestamps = false;
 
+    protected $fillable = [
+        'nom'
+    ];
+
     public function sections(){
         return $this->hasMany(Section::class);
     }
