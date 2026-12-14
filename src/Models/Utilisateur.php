@@ -33,4 +33,24 @@ class Utilisateur extends Model
     {
         return $this->hasMany(Utilisateur::class, 'responsable_legal_id');
     }
+
+    public function affectations()
+    {
+        return $this->hasMany(Affectation::class, 'utilisateur_id');
+    }
+
+    public function adhesionsSections()
+    {
+        return $this->hasMany(AdhesionSection::class, 'utilisateur_id');
+    }
+
+    public function adhesionsAssociation()
+    {
+        return $this->hasMany(AdhesionAssociation::class, 'utilisateur_id');
+    }
+
+    public function certificats()
+    {
+        return $this->hasMany(CertificatMedical::class, 'utilisateur_id');
+    }
 }
