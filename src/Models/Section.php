@@ -62,4 +62,8 @@ class Section extends Model {
             ->wherePivot('statut', 'inscrit');
     }
 
+    public function champs() {
+        return $this->hasMany(ChampFormulaire::class, "section_id")->where("actif", true)->orderBy("ordre");
+    }
+
 }
