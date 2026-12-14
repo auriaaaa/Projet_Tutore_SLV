@@ -1,0 +1,10 @@
+/vendor/
+# Généré à partir de scss/
+/public/css/
+/.env
+/.phpunit.cache/
+# Fichiers déposés (certificats médicaux, photos) : jamais dans Git
+/storage/*
+!/storage/.gitkeep
+.idea/
+.vscode/

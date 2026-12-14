@@ -1,0 +1,63 @@
+name: slv
+
+services:
+  app:
+    build: build
+    # Même utilisateur que sur la machine, pour que vendor/ n'appartienne pas à root
+    user: "${UTILISATEUR_ID:-1000}:${GROUPE_ID:-1000}"
+    ports:
+      - "${PORT_SITE:-8000}:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      APP_DEBUG: ${APP_DEBUG:-1}
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-slv}
+      DB_USER: ${DB_USER:-slv}
+      DB_PASSWORD: ${DB_PASSWORD:-slv}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Compile scss/ en public/css/ à chaque enregistrement
+  # --poll : pour que les modifications soient aussi détectées sous Windows et Mac
+  sass:
+    image: node:24-alpine
+    user: "${UTILISATEUR_ID:-1000}:${GROUPE_ID:-1000}"
+    working_dir: /app
+    command: npx --yes sass@1 --watch --poll --no-source-map scss:public/css
+    environment:
+      HOME: /tmp
+    volumes:
+      - .:/app
+
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-slv}
+      MARIADB_USER: ${DB_USER:-slv}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-slv}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      TZ: Europe/Paris
+    volumes:
+      - donnees_bd:/var/lib/mysql
+      - ./database/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+      - ./database:/sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  adminer:
+    image: adminer:5
+    ports:
+      - "127.0.0.1:${PORT_ADMINER:-8090}:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  donnees_bd:

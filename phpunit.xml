@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php" colors="true" cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <testsuite name="Unit"><directory>tests/Unit</directory></testsuite>
+        <testsuite name="Feature"><directory>tests/Feature</directory></testsuite>
+    </testsuites>
+    <source><include><directory>src</directory></include></source>
+    <php>
+        <!-- Les tests ne touchent jamais à la base du site -->
+        <env name="DB_NAME" value="slv_test" force="true"/>
+    </php>
+</phpunit>
