@@ -43,7 +43,7 @@ docker compose down -v && docker compose up
 ## Arborescence
 
 ```
-build/         Dockerfile (PHP + Apache) et apache.conf
+build/         Dockerfile (PHP + Apache)
 config/        app.php (Slim), database.php (Eloquent), routes.php
 database/      schema.sql (structure), donnees.sql (jeu de test), init.sh (création des bases)
 public/        seul dossier accessible par le navigateur : index.php, css/ (généré)
