@@ -27,9 +27,9 @@ class Groupe extends Model
     {
         return $this->belongsToMany(
             AdhesionSection::class,
-            'adhesion_groupe',      // table pivot
-            'groupe_id',            // clé de ce modèle dans le pivot
-            'adhesion_section_id'   // clé de l'autre modèle dans le pivot
+            'adhesion_groupe',     
+            'groupe_id',            
+            'adhesion_section_id'   
         );
     }
 }
