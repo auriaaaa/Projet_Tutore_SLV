@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -110,7 +111,7 @@ class AdhesionSection extends Model
             'statut' => self::INSCRIT,
             'montant' => $section->montant_annuel,
             'inscrit_par_id' => $responsable->id,
-            'date_traitement' => now(),
+            'date_traitement' => Carbon::now(),
             'traite_par_id' => $responsable->id,
         ]);
     }
@@ -121,7 +122,7 @@ class AdhesionSection extends Model
 
         $this->update([
             'statut' => self::INSCRIT,
-            'date_traitement' => now(),
+            'date_traitement' => Carbon::now(),
             'traite_par_id' => $responsable->id,
         ]);
     }
@@ -132,7 +133,7 @@ class AdhesionSection extends Model
 
         $this->update([
             'statut' => self::REFUSE,
-            'date_traitement' => now(),
+            'date_traitement' => Carbon::now(),
             'traite_par_id' => $responsable->id,
         ]);
     }
@@ -143,9 +144,9 @@ class AdhesionSection extends Model
 
         $this->update([
             'statut' => self::DESINSCRIT,
-            'date_desinscription' => now(),
+            'date_desinscription' => Carbon::now(),
             'desinscrit_par_id' => $auteur->id,
-            'date_traitement' => $this->date_traitement ?? now(),
+            'date_traitement' => $this->date_traitement ?? Carbon::now(),
         ]);
     }
 
