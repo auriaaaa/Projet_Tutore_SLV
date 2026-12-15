@@ -53,4 +53,13 @@ class Utilisateur extends Model
     {
         return $this->hasMany(CertificatMedical::class, 'utilisateur_id');
     }
+
+    public function aRoleDansSection(Section $section, array $roles): bool
+    {
+        return $this->est_admin || $this->affectations()
+            ->where('section_id', $section->id)
+            ->whereIn('role', $roles)
+            ->where('actif', true)
+            ->exists();
+    }
 }
