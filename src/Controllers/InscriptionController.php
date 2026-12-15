@@ -16,12 +16,18 @@ class InscriptionController
     // GET /inscription : affiche le formulaire
     public function afficher(Request $request, Response $response): Response
     {
+        if ($request->getAttribute('estConnecte') !== null) {
+            return $this->versAccueil($request, $response);
+        }
         return Twig::fromRequest($request)->render($response, './compte/inscription-connexion.twig', ['mode' => 'inscription']);
     }
 
     // POST /inscription : valide, hashe, enregistre
     public function creer(Request $request, Response $response): Response
     {
+        if ($request->getAttribute('estConnecte') !== null) {
+            return $this->versAccueil($request, $response);
+        }
         $d = (array) $request->getParsedBody();
 
         $nom = trim((string) ($d['nom'] ?? ''));
@@ -97,6 +103,12 @@ class InscriptionController
         ]);
 
         $url = RouteContext::fromRequest($request)->getRouteParser()->urlFor('connexion');
+        return $response->withHeader('Location', $url)->withStatus(302);
+    }
+
+    private function versAccueil(Request $request, Response $response): Response
+    {
+        $url = RouteContext::fromRequest($request)->getRouteParser()->urlFor('accueil');
         return $response->withHeader('Location', $url)->withStatus(302);
     }
 }

@@ -14,6 +14,10 @@ class ConnexionController
 {
     public function afficher(Request $request, Response $response): Response
     {
+        if ($request->getAttribute('estConnecte') !== null) {
+            return $this->versAccueil($request, $response);
+        }
+
         return Twig::fromRequest($request)->render($response, 'compte/inscription-connexion.twig', [
             'mode' => 'connexion',
         ]);
@@ -21,6 +25,10 @@ class ConnexionController
 
     public function connecter(Request $request, Response $response): Response
     {
+        if ($request->getAttribute('estConnecte') !== null) {
+            return $this->versAccueil($request, $response);
+        }
+
         $d = (array) $request->getParsedBody();
 
         $email = trim((string) ($d['email'] ?? ''));
@@ -39,8 +47,7 @@ class ConnexionController
         session_regenerate_id(true);
         $_SESSION['utilisateur_id'] = $utilisateur->id;
 
-        $url = RouteContext::fromRequest($request)->getRouteParser()->urlFor('accueil');
-        return $response->withHeader('Location', $url)->withStatus(302);
+        return $this->versAccueil($request, $response);
     }
 
     public function deconnecter(Request $request, Response $response): Response
@@ -48,8 +55,12 @@ class ConnexionController
         $_SESSION = [];
         session_destroy();
 
+        return $this->versAccueil($request, $response);
+    }
+
+    private function versAccueil(Request $request, Response $response): Response
+    {
         $url = RouteContext::fromRequest($request)->getRouteParser()->urlFor('accueil');
         return $response->withHeader('Location', $url)->withStatus(302);
     }
-
 }
