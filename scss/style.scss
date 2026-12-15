@@ -1,3 +1,9 @@
-// Fichier principal : compilé en public/css/style.css
-// Créer un fichier _nom.scss par partie du site, puis l'ajouter ici.
 @use 'base';
+@use 'header';
+@use 'variables' as *;
+@use 'placeholders' as *;
+@use 'mixins' as *;
+
+main {
+    max-width: $largeur-main;
+}

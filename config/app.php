@@ -16,6 +16,7 @@ $app = AppFactory::create();
 
 $app->add(TwigMiddleware::create($app, Twig::create(__DIR__ . '/../templates')));
 $app->addRoutingMiddleware();
+$app->addBodyParsingMiddleware();
 // Premier « true » : affiche le détail des erreurs (le site ne tourne qu'en local)
 $app->addErrorMiddleware(true, true, true);
 

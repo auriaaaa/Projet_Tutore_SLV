@@ -4,9 +4,30 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block titre %}SLV{% endblock %}</title>
+    <script src="{{ base_path() }}/js/index.js" defer></script>
     <link rel="stylesheet" href="{{ base_path() }}/css/style.css">
 </head>
 <body>
+    <header>
+        <nav>
+            <a id="retour_accueil" href="/">SLV</a>
+
+            <button id="btn-menu-mobile" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <span class="burger"></span>
+            </button>
+
+            <div id="menu">
+                <div class="nav-gauche">
+                    <a href="{{ url_for('sections') }}" {% if is_current_url('sections') %}aria-current="page"{% endif %}>Sections</a>
+                    {% block nav_gauche %}{% endblock %}
+                </div>
+                <div class="nav-droite">
+                    {% block nav_droite %}{% endblock %}
+                </div>
+            </div>
+        </nav>
+    </header>
+    
     <main>{% block contenu %}{% endblock %}</main>
 </body>
 </html>

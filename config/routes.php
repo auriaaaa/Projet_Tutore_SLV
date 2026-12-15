@@ -1,13 +1,22 @@
 <?php
-
 declare(strict_types=1);
+
+use App\Controllers\SectionController; 
+use App\Controllers\ConnexionController; 
+
 
 use App\Controllers\AccueilController;
 use App\Controllers\DetailSectionController;
+use App\Controllers\InscriptionController;
 use Slim\App;
 
 return function (App $app): void {
     $app->get('/', [AccueilController::class, 'index'])->setName('accueil');
     $app->get('/sections/{id}', [DetailSectionController::class, 'show'])->setName('detailSection');
 
+    $app->get('/inscription', [InscriptionController::class, 'afficher'])->setName('inscription');
+    $app->post('/inscription', [InscriptionController::class, 'creer']);
+    $app->get('/connexion', [ConnexionController::class, 'afficher'])->setName('connexion');
+    $app->post('/connexion', [ConnexionController::class, 'connecter']);
+    $app->get('/sections', [SectionController::class, 'index'])->setName('sections');   
 };

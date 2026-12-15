@@ -1,5 +1,13 @@
-// Couleurs reprises des maquettes
+// Couleurs
 $noir: #1a1a1a;
 $gris: #767676;
 $bordure: #c4c4c4;
 $blanc: #fff;
+
+// Mesures
+$largeur-main: max(70%, 20em);
+$arrondi: 0.5em;
+$espace: 1em; 
+
+// Breakpoint
+$bp-mobile: 768px;
