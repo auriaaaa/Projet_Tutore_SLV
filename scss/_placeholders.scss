@@ -1,33 +1,10 @@
 @use 'variables' as *;
 
-%lien {
-    font-size: 1em;
-    text-decoration: none;
-    color: $gris;
-
-    transition: color 0.3s ease-in-out;
-
-    &[aria-current='page'] {
-        color: $noir;
-        font-weight: bold;
-    }
-
-    &:hover {
-        text-decoration: underline
-    }
-}
-
 %bouton {
     padding: $espace * 0.5 $espace;
     border-radius: $arrondi;
     border: 1px solid $noir;
-
-    scale: 1;
-    transition: scale 0.3s ease-in-out;
-
-    &:hover {
-        scale: 1.1;
-    }
+    text-decoration: none;
 }
 
 %bouton-clair {
@@ -40,4 +17,21 @@
     @extend %bouton;
     color: $blanc;
     background-color: $noir;
+}
+
+%bouton-transition-scale {
+    scale: 1;
+    transition: scale 0.3s ease-in-out;
+
+    &:hover {
+        scale: 1.1;
+    }
+}
+
+%bouton-transition-vers-sombre {
+    transition: all 0.3s ease-in-out;
+
+    &:hover {
+        @extend %bouton-sombre;
+    }
 }
