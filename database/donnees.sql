@@ -41,13 +41,14 @@ INSERT INTO utilisateur (id, nom, prenom, email, mot_de_passe, date_naissance, t
  (12, 'Roche',   'Léa',     'lea@mail.fr',    @mdp, '1999-10-27', '06 39 98 00 12', 0, NULL);
 
 -- « Qi gong » n'est pas là : c'est Sophie qui la crée dans son scénario
-INSERT INTO section (id, association_id, categorie_id, nom, description, montant_annuel, certificat_requis, actif, date_desactivation) VALUES
- (1, 1, 1, 'Tennis de table', 'Entraînements et matchs, du premier échange à la compétition. Raquettes prêtées pour débuter.', 100.00, 1, 1, NULL),
- (2, 1, 2, 'Danse de salon',  'Valse, tango et rock, seul ou à deux.',                                                        70.00, 1, 1, NULL),
- (3, 1, 3, 'Judo',            'Cours pour les enfants et les adultes. Le kimono n''est pas fourni.',                         100.00, 1, 1, NULL),
- (4, 1, 4, 'Football',        'Un groupe loisir et un groupe compétition.',                                                   90.00, 1, 1, NULL),
- (5, 1, 3, 'Boxe',            'Boxe éducative, sans combat appuyé.',                                                          45.00, 1, 1, NULL),
- (6, 1, 5, 'Éveil musical',   'Découverte des instruments pour les plus jeunes.',                                             55.00, 0, 0, '2026-07-01');
+-- Photos : fichiers de public/images/sections/ (voir sources.txt)
+INSERT INTO section (id, association_id, categorie_id, nom, photo, description, montant_annuel, certificat_requis, actif, date_desactivation) VALUES
+ (1, 1, 1, 'Tennis de table', 'tennis-de-table.jpg', 'Entraînements et matchs, du premier échange à la compétition. Raquettes prêtées pour débuter.', 100.00, 1, 1, NULL),
+ (2, 1, 2, 'Danse de salon', 'danse-de-salon.jpg', 'Valse, tango et rock, seul ou à deux.',                                                        70.00, 1, 1, NULL),
+ (3, 1, 3, 'Judo', 'judo.jpg', 'Cours pour les enfants et les adultes. Le kimono n''est pas fourni.',                         100.00, 1, 1, NULL),
+ (4, 1, 4, 'Football', 'football.jpg', 'Un groupe loisir et un groupe compétition.',                                                   90.00, 1, 1, NULL),
+ (5, 1, 3, 'Boxe', 'boxe.jpg', 'Boxe éducative, sans combat appuyé.',                                                          45.00, 1, 1, NULL),
+ (6, 1, 5, 'Éveil musical', 'eveil-musical.jpg', 'Découverte des instruments pour les plus jeunes.',                                             55.00, 0, 0, '2026-07-01');
 
 INSERT INTO affectation (utilisateur_id, section_id, role) VALUES
  (2, 1, 'responsable'), (5, 1, 'responsable'), (8, 1, 'encadrant'),

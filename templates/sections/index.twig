@@ -37,6 +37,11 @@
       <div class="sections">
           {% for section in sections %}
               <article class="section">
+                  {% if section.photo %}
+                      <img class="photo" src="{{ base_path() }}/images/sections/{{ section.photo }}" alt="" width="400" height="225" loading="lazy">
+                  {% else %}
+                      <div class="photo">Pas de photo</div>
+                  {% endif %}
                   <h2>{{ section.nom }}</h2>
                   {% if section.encadrants is not empty %}
                       <p>Encadrant : {% for e in section.encadrants %}{{ e.prenom }} {{ e.nom }}{{ not loop.last ?

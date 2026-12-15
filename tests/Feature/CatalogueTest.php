@@ -118,3 +118,13 @@ it('garde les choix dans le formulaire', function () {
         ->toContain('value="jud"')
         ->toContain('<option value="' . $this->combat->id . '" selected>');
 });
+
+it("affiche la photo de la section, ou un texte s'il n'y en a pas", function () {
+    expect(($this->page)(['recherche' => 'judo']))->toContain('Pas de photo')->not->toContain('<img');
+
+    $this->judo->update(['photo' => 'judo.jpg']);
+
+    expect(($this->page)(['recherche' => 'judo']))
+        ->toContain('src="/images/sections/judo.jpg"')
+        ->not->toContain('Pas de photo');
+});
