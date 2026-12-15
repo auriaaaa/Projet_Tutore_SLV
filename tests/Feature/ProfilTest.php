@@ -27,6 +27,14 @@ beforeEach(function () {
     $this->choisir = fn (mixed $avatar) => $this->app->handle(
         (new ServerRequestFactory())->createServerRequest('POST', '/profil/avatar')->withParsedBody(['avatar' => $avatar])
     );
+
+    // Envoie un formulaire valide, sauf pour les champs précisés
+    $this->modifier = fn (array $champs = []) => $this->app->handle(
+        (new ServerRequestFactory())->createServerRequest('POST', '/profil/modifier')->withParsedBody($champs + [
+            'nom' => 'Martin', 'prenom' => 'Marie', 'email' => 'nouveau@test.fr',
+            'telephone' => '06 12 34 56 78', 'adresse' => '12 rue des Sports, 54000 Nancy',
+        ])
+    );
 });
 
 afterEach(function () {
@@ -112,4 +120,80 @@ it("demande d'être connecté pour choisir un avatar", function () {
     $_SESSION = [];
 
     expect(($this->choisir)('renard.svg')->getHeaderLine('Location'))->toBe('/connexion');
+});
+
+it('remplit le formulaire avec les informations actuelles', function () {
+    expect(($this->page)('/profil/modifier'))
+        ->toContain('value="Dupont"')
+        ->toContain('value="Marie"')
+        ->toContain('value="marie@test.fr"');
+});
+
+it('enregistre les modifications et revient au profil', function () {
+    $reponse = ($this->modifier)();
+
+    expect($reponse->getStatusCode())->toBe(302)
+        ->and($reponse->getHeaderLine('Location'))->toBe('/profil')
+        ->and($this->marie->refresh()->only(['nom', 'prenom', 'email', 'telephone', 'adresse']))->toBe([
+            'nom' => 'Martin', 'prenom' => 'Marie', 'email' => 'nouveau@test.fr',
+            'telephone' => '0612345678', 'adresse' => '12 rue des Sports, 54000 Nancy',
+        ])
+        ->and($this->paul->refresh()->nom)->toBe('Durand');
+});
+
+it('permet de garder son email et de vider le téléphone et l\'adresse', function () {
+    $this->marie->update(['telephone' => '0600000000', 'adresse' => 'Ancienne adresse']);
+
+    $reponse = ($this->modifier)(['email' => 'marie@test.fr', 'telephone' => '', 'adresse' => ' ']);
+
+    expect($reponse->getStatusCode())->toBe(302)
+        ->and($this->marie->refresh()->telephone)->toBeNull()
+        ->and($this->marie->adresse)->toBeNull();
+});
+
+it('refuse une valeur incorrecte sans rien enregistrer', function (array $champs, string $message) {
+    $reponse = ($this->modifier)($champs);
+
+    expect($reponse->getStatusCode())->toBe(200)
+        ->and((string) $reponse->getBody())->toContain($message)
+        ->and($this->marie->refresh()->nom)->toBe('Dupont')
+        ->and($this->marie->email)->toBe('marie@test.fr');
+})->with([
+    'nom vide' => [['nom' => ' '], 'Nom et prénom obligatoires.'],
+    'prénom vide' => [['prenom' => ''], 'Nom et prénom obligatoires.'],
+    'nom trop long' => [['nom' => str_repeat('a', 81)], 'Nom ou prénom trop long'],
+    'email invalide' => [['email' => 'marie'], 'Email invalide.'],
+    "email de quelqu'un d'autre" => [['email' => 'PAUL@test.fr'], 'Cet email est déjà utilisé.'],
+    'téléphone invalide' => [['telephone' => 'abc'], 'Numéro de téléphone invalide.'],
+    'adresse trop longue' => [['adresse' => str_repeat('a', 256)], 'Adresse trop longue'],
+    'liste au lieu du texte' => [['nom' => ['x']], 'Nom et prénom obligatoires.'],
+]);
+
+it("garde l'indicatif du pays dans le téléphone", function () {
+    ($this->modifier)(['telephone' => '+32470123456']);
+
+    expect($this->marie->refresh()->telephone)->toBe('+32470123456')
+        ->and(($this->page)('/profil/modifier'))->toContain('value="+32470123456"');
+});
+
+it('garde la saisie quand il y a une erreur', function () {
+    expect((string) ($this->modifier)(['email' => 'marie'])->getBody())
+        ->toContain('value="Martin"')
+        ->toContain('value="12 rue des Sports, 54000 Nancy"');
+});
+
+it('ne laisse pas changer les droits, le mot de passe ou un autre compte', function () {
+    ($this->modifier)(['id' => $this->paul->id, 'est_admin' => 1, 'mot_de_passe' => 'pirate', 'date_naissance' => '1950-01-01']);
+
+    expect($this->marie->refresh()->est_admin)->toBeFalse()
+        ->and($this->marie->mot_de_passe)->toBe('x')
+        ->and($this->marie->date_naissance->format('Y-m-d'))->toBe('1996-07-22')
+        ->and($this->paul->refresh()->nom)->toBe('Durand');
+});
+
+it("demande d'être connecté pour modifier un profil", function () {
+    $_SESSION = [];
+
+    expect(($this->modifier)()->getHeaderLine('Location'))->toBe('/connexion')
+        ->and($this->marie->refresh()->nom)->toBe('Dupont');
 });
