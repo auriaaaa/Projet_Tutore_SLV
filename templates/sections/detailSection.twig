@@ -1,10 +1,13 @@
 {% extends 'layout.twig' %}
 
 {% block contenu %}
+<a href="/sections">← Retour aux sections</a>
     <h1>{{ section.nom }}</h1>
     <p>{{ section.description }}</p>
-    <p>Adhésion à la section : {{section.montant_annuel}} / an</p>  
-    <p>Adhésion SLV : {{section.association.tarif_adhesion}} / an</p> 
+    <p>Adhésion à la section : {{section.montant_annuel}}€ / an</p>  
+    <p>Adhésion SLV : {{section.association.tarif_adhesion}}€</p> 
+
+    
 
     {% if section.photo %}
     <img src="/images/sections/{{ section.photo }}" alt="{{ section.nom }}">
@@ -18,7 +21,7 @@
 
 
     <h3>Groupes et séances</h3>
-    {% for groupe in section.groupes %}
+    {% for groupe in section.groupesActifs %}
         <p>
             {{ groupe.nom }}
             {% if groupe.jour %}
