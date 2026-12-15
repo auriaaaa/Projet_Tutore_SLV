@@ -5,5 +5,79 @@
 @use 'mixins' as *;
 
 main {
-    max-width: $largeur-main;
+    padding: $espace * 2 $espace * 4;
+}
+
+h1 {
+    margin-bottom: 0.3em;
+}
+
+
+.filtres {
+    padding-top: $espace * 2;
+    display: flex;
+    align-items: end;
+    gap: $espace * 2;
+
+    .champ {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        
+        label {
+            color: $gris;
+            padding-bottom: $espace * 0.5;
+            font-size: 0.8em;
+        }
+
+        input,
+        select {
+            padding: $espace * 0.5 $espace;
+            border-radius: $arrondi;
+            border: 1px solid $bordure;
+        }
+    }
+
+    button {
+        @extend %bouton-sombre;
+        @extend %bouton-transition-scale;
+    }
+}
+
+.sections {
+    padding-top: $espace * 2;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: $espace;
+
+    article {
+        padding: $espace;
+        border: 1px solid $bordure;
+        border-radius: $arrondi;
+        min-width: 20em;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        .montant_adh {
+            margin-top: $espace;
+            color: $gris;
+        }
+
+        a {
+            text-align: center;
+            margin-top: $espace;
+            @extend %bouton-clair;
+            @extend %bouton-transition-vers-sombre;
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: $arrondi;            
+        }
+    }
 }
