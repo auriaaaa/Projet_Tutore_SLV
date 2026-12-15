@@ -1,4 +1,5 @@
 <?php
+use App\Controllers\SectionController; 
 
 declare(strict_types=1);
 
@@ -7,4 +8,5 @@ use Slim\App;
 
 return function (App $app): void {
     $app->get('/', [AccueilController::class, 'index'])->setName('accueil');
+    $app->get('/sections', [SectionController::class, 'index'])->setName('sections');   
 };
