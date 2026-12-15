@@ -4,21 +4,21 @@
 
 {% block contenu %}
 {% set inscription = (mode|default('connexion') == 'inscription') %}
-<div class="line" >
-<section class="card">
+<div>
+<section>
 
-    <div class="line start">
+    <div>
         <h2>{{ inscription ? 'Créer un compte' : 'Se connecter' }}</h2>
     </div>
 
     {% if message %}
-    <div class="line">
-        <p class="note" role="status">{{ message }}</p>
+    <div>
+        <p role="status">{{ message }}</p>
     </div>
     {% endif %}
 
     {% if erreurs %}
-    <div class="line">
+    <div>
         <ul role="alert">
             {% for erreur in erreurs %}
             <li>{{ erreur }}</li>
@@ -30,17 +30,17 @@
     <form method="post" action="{{ base_path() }}{{ inscription ? '/inscription' : '/connexion' }}" novalidate>
 
         {% if inscription %}
-        <div class="line">
-            <div class="box">
-                <div class="row" style="margin-top:0px;gap:12px;align-items:center">
-                    <div class="cell" style="flex:253 1 0px;min-width:min(100%,220px)">
-                        <div class="field">
+        <div>
+            <div>
+                <div>
+                    <div>
+                        <div>
                             <label for="nom">Nom</label>
                             <input id="nom" name="nom" type="text" placeholder="Dupont" value="{{ anciennes.nom|default('') }}" autocomplete="family-name" required>
                         </div>
                     </div>
-                    <div class="cell" style="flex:253 1 0px;min-width:min(100%,220px)">
-                        <div class="field">
+                    <div>
+                        <div>
                             <label for="prenom">Prénom</label>
                             <input id="prenom" name="prenom" type="text" placeholder="Marie" value="{{ anciennes.prenom|default('') }}" autocomplete="given-name" required>
                         </div>
@@ -50,45 +50,46 @@
         </div>
         {% endif %}
 
-        <div class="line">
-            <div class="field">
+        <div>
+            <div>
                 <label for="email">Email</label>
                 <input id="email" name="email" type="email" placeholder="prenom.nom@mail.fr" value="{{ anciennes.email|default('') }}" autocomplete="email" required>
             </div>
         </div>
 
         {% if inscription %}
-        <div class="line">
-            <div class="field">
+        <div>
+            <div>
                 <label for="date_naissance">Date de naissance</label>
                 <input id="date_naissance" name="date_naissance" type="text" placeholder="JJ/MM/AAAA" value="{{ anciennes.date_naissance|default('') }}" autocomplete="bday" inputmode="numeric" required>
             </div>
         </div>
 
-        <div class="line">
-        <div class="field">
-            <label for="telephone">Téléphone <span class="muted small"></span></label>
-            <input id="telephone" name="telephone" type="tel" placeholder="06 12 34 56 78" value="{{ anciennes.telephone|default('') }}" autocomplete="tel">            </div>
+        <div>
+            <div>
+                <label for="telephone">Téléphone</label>
+                <input id="telephone" name="telephone" type="tel" placeholder="06 12 34 56 78" value="{{ anciennes.telephone|default('') }}" autocomplete="tel">
+            </div>
         </div>
 
-        <div class="line">
-            <div class="field">
+        <div>
+            <div>
                 <label for="adresse">Adresse</label>
                 <input id="adresse" name="adresse" type="text" placeholder="12 rue des Lilas" value="{{ anciennes.adresse|default('') }}" autocomplete="address-line1">
             </div>
         </div>
 
-        <div class="line">
-            <div class="box">
-                <div class="row">
-                    <div class="cell">
-                        <div class="field">
+        <div>
+            <div>
+                <div>
+                    <div>
+                        <div>
                             <label for="code_postal">Code postal</label>
                             <input id="code_postal" name="code_postal" type="text" placeholder="54500" value="{{ anciennes.code_postal|default('') }}" autocomplete="postal-code" inputmode="numeric" maxlength="5">
                         </div>
                     </div>
-                    <div class="cell">
-                        <div class="field">
+                    <div>
+                        <div>
                             <label for="ville">Ville</label>
                             <input id="ville" name="ville" type="text" placeholder="Vandœuvre-lès-Nancy" value="{{ anciennes.ville|default('') }}" autocomplete="address-level2">
                         </div>
@@ -98,16 +99,16 @@
         </div>
         {% endif %}
 
-        <div class="line">
-            <div class="field">
+        <div>
+            <div>
                 <label for="mot_de_passe">Mot de passe</label>
                 <input id="mot_de_passe" name="mot_de_passe" type="password" placeholder="••••••••" autocomplete="{{ inscription ? 'new-password' : 'current-password' }}" required>
             </div>
         </div>
 
         {% if inscription %}
-        <div class="line">
-            <div class="field">
+        <div>
+            <div>
                 <label for="mot_de_passe_confirmation">Confirmer le mot de passe</label>
                 <input id="mot_de_passe_confirmation" name="mot_de_passe_confirmation" type="password" placeholder="••••••••" autocomplete="new-password" required>
             </div>
@@ -116,16 +117,16 @@
         {# TODO : responsable légal d'un mineur (pas géré pour l'instant) #}
         {% endif %}
 
-        <div class="line stretch">
-            <button type="submit" class="btn primary">{{ inscription ? 'Créer mon compte' : 'Se connecter' }}</button>
+        <div>
+            <button type="submit">{{ inscription ? 'Créer mon compte' : 'Se connecter' }}</button>
         </div>
     </form>
 
-    <div class="line start">
+    <div>
         {% if inscription %}
-            <span class="muted small">La création du compte est gratuite. Rien n'est payé à cette étape.</span>
+            <span>La création du compte est gratuite. Rien n'est payé à cette étape.</span>
         {% else %}
-            <span class="muted small">Pas encore de compte ? <a href="{{ base_path() }}/inscription">Créer un compte</a></span>
+            <span>Pas encore de compte ? <a href="{{ base_path() }}/inscription">Créer un compte</a></span>
         {% endif %}
     </div>
 
@@ -135,8 +136,17 @@
 
 {% if inscription %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/css/intlTelInput.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/intlTelInput.min.js"></script>
 <script>
+flatpickr('#date_naissance', {
+    locale: 'fr',
+    dateFormat: 'd/m/Y',
+    maxDate: 'today',
+    allowInput: true,
+    disableMobile: true
+});
 (function () {
     var champ = document.getElementById('telephone');
     if (!champ || !window.intlTelInput) { return; }
