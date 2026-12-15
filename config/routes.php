@@ -9,7 +9,6 @@ use App\Controllers\AccueilController;
 use App\Controllers\DetailSectionController;
 use App\Controllers\InscriptionController;
 use App\Controllers\ProfilController;
-use App\Middlewares\Droit;
 use App\Middlewares\DroitMiddleware;
 use Slim\App;
 
@@ -26,6 +25,8 @@ return function (App $app): void {
     $app->post('/deconnexion', [ConnexionController::class, 'deconnecter'])->setName('deconnexion');
 
     $app->get('/profil', [ProfilController::class, 'afficher'])->setName('profil')->add(DroitMiddleware::connecte());
+    $app->get('/profil/modifier', [ProfilController::class, 'modifier'])->setName('modifierProfil')->add(DroitMiddleware::connecte());
+    $app->post('/profil/modifier', [ProfilController::class, 'enregistrer'])->add(DroitMiddleware::connecte());
     $app->get('/profil/avatar', [ProfilController::class, 'choisirAvatar'])->setName('avatar')->add(DroitMiddleware::connecte());
     $app->post('/profil/avatar', [ProfilController::class, 'enregistrerAvatar'])->add(DroitMiddleware::connecte());
 };
