@@ -18,6 +18,7 @@
 
             <div id="menu">
                 <div class="nav-gauche">
+                    <a href="{{ url_for('sections') }}" {% if is_current_url('sections') %}aria-current="page"{% endif %}>Sections</a>
                     {% block nav_gauche %}{% endblock %}
                 </div>
                 <div class="nav-droite">

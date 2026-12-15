@@ -7,8 +7,9 @@
 
     transition: color 0.3s ease-in-out;
 
-    &:active {
+    &[aria-current='page'] {
         color: $noir;
+        font-weight: bold;
     }
 
     &:hover {
