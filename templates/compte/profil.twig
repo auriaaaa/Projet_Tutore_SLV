@@ -1,0 +1,36 @@
+{% extends 'layout.twig' %}
+
+{% block titre %}Mon profil{% endblock %}
+
+{% block contenu %}
+<div class="profil">
+    <h1>Mon profil</h1>
+
+    <section>
+        {% include 'composants/avatar.twig' with {personne: utilisateur} only %}
+        <p><a href="{{ url_for('avatar') }}">Changer d'avatar</a></p>
+        <h2>{{ utilisateur.prenom }} {{ utilisateur.nom }}</h2>
+        <dl>
+            <dt>Email</dt>
+            <dd>{{ utilisateur.email }}</dd>
+            <dt>Date de naissance</dt>
+            <dd>{{ utilisateur.date_naissance|date('d/m/Y') }}</dd>
+            <dt>Téléphone</dt>
+            <dd>{{ utilisateur.telephone ?: 'Non renseigné' }}</dd>
+            <dt>Adresse</dt>
+            <dd>{{ utilisateur.adresse ?: 'Non renseignée' }}</dd>
+        </dl>
+    </section>
+
+    <section>
+        <h2>Certificat médical</h2>
+        {% if certificat is null %}
+            <p>Aucun certificat déposé.</p>
+        {% elseif certificat.estValide() %}
+            <p>Fourni le {{ certificat.date_depot|date('d/m/Y') }}</p>
+        {% else %}
+            <p>Expiré depuis le {{ certificat.date_validite|date('d/m/Y') }}</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
