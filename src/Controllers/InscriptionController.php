@@ -31,6 +31,11 @@ class InscriptionController
         $texteNaissance = trim((string) ($d['date_naissance'] ?? ''));
         $naissance = \DateTime::createFromFormat('!d/m/Y', $texteNaissance);
 
+        $telephone = trim((string) ($d['telephone'] ?? ''));
+        $telephone = preg_replace('/[^\d+]/', '', $telephone); // Supprime les caractères non numériques sauf le signe + au début
+        $rue = trim((string) ($d['adresse'] ?? ''));
+        $codePostal = trim((string) ($d['code_postal'] ?? ''));
+        $ville = trim((string) ($d['ville'] ?? ''));
 
         $erreurs = [];
 
@@ -53,10 +58,28 @@ class InscriptionController
             $erreurs[] = 'Les mots de passe ne correspondent pas.';
         }
 
+        if ($telephone !== '' && !preg_match('/^\+?[0-9 .\-()]{6,20}$/', $telephone)) {
+            $erreurs[] = 'Numéro de téléphone invalide.';
+        }
+
+        $adresse = null;
+        if ($rue !== '' || $codePostal !== '' || $ville !== '') {
+            if ($rue === '' || $codePostal === '' || $ville === '') {
+                $erreurs[] = "Adresse incomplète : renseignez l'adresse, le code postal et la ville.";
+            } elseif (!preg_match('/^\d{5}$/', $codePostal)) {
+                $erreurs[] = 'Code postal invalide (5 chiffres).';
+            } else {
+                $adresse = $rue . ', ' . $codePostal . ', ' . $ville;
+                if (mb_strlen($adresse) > 255) {
+                    $erreurs[] = 'Adresse trop longue (255 caractères maximum).';
+                }
+            }
+        }
+
         if ($erreurs) {
             unset($d['mot_de_passe'], $d['mot_de_passe_confirmation']);
 
-            return Twig::fromRequest($request)->render($response, 'inscription-connexion.twig', [
+            return Twig::fromRequest($request)->render($response, './compte/inscription-connexion.twig', [
                 'mode' => 'inscription',
                 'erreurs' => $erreurs,
                 'anciennes' => $d,
@@ -69,6 +92,8 @@ class InscriptionController
             'email' => $email,
             'mot_de_passe' => password_hash($mdp, PASSWORD_DEFAULT),
             'date_naissance' => $naissance->format('Y-m-d'),
+            'telephone' => $telephone !== '' ? $telephone : null,
+            'adresse' => $adresse,
         ]);
 
         //$url = RouteContext::fromRequest($request)->getRouteParser()->urlFor('connexion');
