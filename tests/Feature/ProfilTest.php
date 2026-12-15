@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 use App\Models\CertificatMedical;
 use App\Models\Utilisateur;
-use Illuminate\Database\Capsule\Manager;
-use Slim\Psr7\Factory\ServerRequestFactory;
 
 beforeEach(function () {
     $personne = fn(string $prenom, string $nom) => Utilisateur::create([
@@ -33,15 +31,10 @@ beforeEach(function () {
     ]);
 });
 
-afterEach(function () {
-    Manager::connection()->rollBack();
-    $_SESSION = [];
-});
-
 it("renvoie à la connexion quand on n'est pas connecté", function () {
     $_SESSION = [];
 
-    $reponse = $this->app->handle((new ServerRequestFactory())->createServerRequest('GET', '/profil'));
+    $reponse = ($this->ouvrir)('/profil');
 
     expect($reponse->getStatusCode())->toBe(302)
         ->and($reponse->getHeaderLine('Location'))->toBe('/connexion');
