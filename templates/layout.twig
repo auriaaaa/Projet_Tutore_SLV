@@ -24,9 +24,18 @@
                 <div class="nav-droite">
                 {% block nav_droite %}
                     {% if utilisateurConnecte %}
-                        <form method="post" action="{{ url_for('deconnexion') }}">
-                            <button type="submit">Se déconnecter</button>
-                        </form>
+                        <div id="compte">
+                            <button type="button" class="compte-nom">
+                                {{ utilisateurConnecte.prenom }} {{ utilisateurConnecte.nom }}
+                                {% include 'composants/avatar.twig' with {personne: utilisateurConnecte} only %}
+                            </button>
+                            <div class="compte-menu">
+                                <a href="{{ url_for('profil') }}" {% if is_current_url('profil') %}aria-current="page"{% endif %}>Voir mon profil</a>
+                                <form method="post" action="{{ url_for('deconnexion') }}">
+                                    <button type="submit">Se déconnecter</button>
+                                </form>
+                            </div>
+                        </div>
                     {% else %}
                         <a href="{{ url_for('connexion') }}" {% if is_current_url('connexion') %}aria-current="page"{% endif %}>Se connecter</a>
                         <a href="{{ url_for('inscription') }}" {% if is_current_url('inscription') %}aria-current="page"{% endif %}>Créer un compte</a>

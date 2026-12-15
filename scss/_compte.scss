@@ -1,0 +1,163 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.avatar {
+    flex: none;
+    width: 2.25em;
+    height: 2.25em;
+    border-radius: 50%;
+    object-fit: cover; // recadre les images qui ne sont pas carrées
+}
+
+#compte {
+    position: relative;
+
+    .compte-nom {
+        display: flex;
+        align-items: center;
+        gap: $espace * 0.6;
+        padding: $espace * 0.25;
+        border: 0;
+        font: inherit;
+        font-weight: bold;
+        color: $noir;
+        background: none;
+        cursor: pointer;
+    }
+
+    .compte-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        z-index: 10;
+        min-width: 12em;
+        padding: $espace * 0.4 0;
+        border: 1px solid $bordure;
+        border-radius: $arrondi;
+        background: $blanc;
+
+        a,
+        button {
+            display: block;
+            width: 100%;
+            padding: $espace * 0.6 $espace;
+            border: 0;
+            font: inherit;
+            text-align: left;
+            text-decoration: none;
+            color: $noir;
+            background: none;
+            cursor: pointer;
+
+            &:hover,
+            &:focus-visible {
+                background: $fond-survol;
+            }
+        }
+    }
+
+    &:hover .compte-menu,
+    &:focus-within .compte-menu {
+        display: block;
+    }
+
+    // Dans le menu burger, les deux choix sont toujours visibles
+    @include mobile {
+        .compte-nom {
+            padding: $espace * 0.25 0;
+            cursor: default;
+        }
+
+        .compte-menu {
+            display: block;
+            position: static;
+            padding: 0;
+            border: 0;
+
+            a,
+            button {
+                padding-left: 0;
+            }
+        }
+    }
+}
+
+// Page « Mon profil »
+.profil {
+    max-width: 30em;
+
+    h2 {
+        margin: 0 0 $espace * 0.75;
+        font-size: 1.15em;
+    }
+
+    section + section {
+        margin-top: $espace * 2;
+        padding-top: $espace * 2;
+        border-top: 1px solid $bordure;
+    }
+
+    .avatar {
+        width: 6em;
+        height: 6em;
+    }
+
+    dl {
+        margin: 0;
+    }
+
+    dt {
+        font-size: 0.9em;
+        color: $gris;
+    }
+
+    dd {
+        margin: 0 0 $espace * 0.75;
+        overflow-wrap: anywhere;
+    }
+}
+
+// Page « Choisir un avatar »
+.choix-avatar {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7em, 1fr));
+    gap: $espace * 1.5 $espace;
+    max-width: 50em;
+    margin: $espace * 2 0;
+
+    button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $espace * 0.5;
+        padding: 0;
+        border: 0;
+        font: inherit;
+        color: $gris;
+        background: none;
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible,
+        &.actuel {
+            color: $noir;
+        }
+
+        &.actuel {
+            font-weight: bold;
+        }
+
+        &:hover .avatar,
+        &:focus-visible .avatar,
+        &.actuel .avatar {
+            outline: 3px solid $noir;
+            outline-offset: 3px;
+        }
+    }
+
+    .avatar {
+        width: 6em;
+        height: 6em;
+    }
+}

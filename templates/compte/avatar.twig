@@ -1,0 +1,20 @@
+{% extends 'layout.twig' %}
+
+{% block titre %}Choisir un avatar{% endblock %}
+
+{% block contenu %}
+<h1>Choisir un avatar</h1>
+<p>Cliquez sur une image pour la choisir.</p>
+
+<form class="choix-avatar" method="post" action="{{ url_for('avatar') }}">
+    {% for fichier in avatars %}
+        {% set nom = fichier|split('.')|first|capitalize %}
+        <button type="submit" name="avatar" value="{{ fichier }}" {% if fichier == utilisateur.photo %}class="actuel" aria-current="true"{% endif %}>
+            <img class="avatar" src="{{ base_path() }}/images/avatars/{{ fichier }}" alt="">
+            {{ nom }}
+        </button>
+    {% endfor %}
+</form>
+
+<p><a href="{{ url_for('profil') }}">Retour au profil</a></p>
+{% endblock %}

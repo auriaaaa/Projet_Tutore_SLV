@@ -39,6 +39,7 @@ header {
             }
         }
 
+
         .nav-droite a {
             font: inherit;
             @extend %bouton-clair;
@@ -83,7 +84,7 @@ header {
                 gap: $espace * 0.5;
             }
 
-            .nav-droite button {
+            .nav-droite > button {
                 text-align: center;
             }
         }
