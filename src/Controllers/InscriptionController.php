@@ -96,7 +96,7 @@ class InscriptionController
             'adresse' => $adresse,
         ]);
 
-        //$url = RouteContext::fromRequest($request)->getRouteParser()->urlFor('connexion');
-        //return $response->withHeader('Location', $url)->withStatus(302);
+        $url = RouteContext::fromRequest($request)->getRouteParser()->urlFor('accueil');
+        return $response->withHeader('Location', $url)->withStatus(302);
     }
 }
