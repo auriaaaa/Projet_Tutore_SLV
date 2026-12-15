@@ -8,25 +8,20 @@ use Illuminate\Database\Capsule\Manager;
 use Slim\Psr7\Factory\ServerRequestFactory;
 
 beforeEach(function () {
-    $this->app = require __DIR__ . '/../../config/app.php';
-    Manager::connection()->beginTransaction();
-
-    $personne = fn (string $prenom, string $nom) => Utilisateur::create([
-        'nom' => $nom, 'prenom' => $prenom, 'email' => strtolower($prenom) . '@test.fr',
-        'mot_de_passe' => 'x', 'date_naissance' => '1996-07-22',
+    $personne = fn(string $prenom, string $nom) => Utilisateur::create([
+        'nom' => $nom,
+        'prenom' => $prenom,
+        'email' => strtolower($prenom) . '@test.fr',
+        'mot_de_passe' => 'x',
+        'date_naissance' => '1996-07-22',
     ]);
     $this->marie = $personne('Marie', 'Dupont');
     $this->paul = $personne('Paul', 'Durand');
 
-    $_SESSION = ['utilisateur_id' => $this->marie->id];
+    $_SESSION['utilisateur_id'] = $this->marie->id;
 
-    $this->page = fn (string $url = '/profil') => (string) $this->app->handle(
-        (new ServerRequestFactory())->createServerRequest('GET', $url)
-    )->getBody();
-
-    $this->choisir = fn (mixed $avatar) => $this->app->handle(
-        (new ServerRequestFactory())->createServerRequest('POST', '/profil/avatar')->withParsedBody(['avatar' => $avatar])
-    );
+    $this->page = fn(string $url = '/profil') => (string) ($this->ouvrir)($url)->getBody();
+    $this->choisir = fn(mixed $avatar) => ($this->envoyer)('/profil/avatar', ['avatar' => $avatar]);
 });
 
 afterEach(function () {
@@ -67,15 +62,17 @@ it("n'affiche jamais les données de quelqu'un d'autre", function () {
 
 it('indique si le certificat est valide ou expiré', function (?string $validite, string $attendu) {
     CertificatMedical::create([
-        'utilisateur_id' => $this->marie->id, 'fichier' => 'c.pdf',
-        'date_depot' => '2020-09-12', 'date_validite' => $validite,
+        'utilisateur_id' => $this->marie->id,
+        'fichier' => 'c.pdf',
+        'date_depot' => '2020-09-12',
+        'date_validite' => $validite,
     ]);
 
     expect(($this->page)())->toContain($attendu);
 })->with([
-    'sans date de fin' => [null, 'Fourni le 12/09/2020'],
-    'expiré' => ['2021-09-12', 'Expiré depuis le 12/09/2021'],
-]);
+            'sans date de fin' => [null, 'Fourni le 12/09/2020'],
+            'expiré' => ['2021-09-12', 'Expiré depuis le 12/09/2021'],
+        ]);
 
 it('propose toutes les images du dossier et marque celle déjà choisie', function () {
     $this->marie->update(['photo' => 'panda.svg']);
@@ -102,11 +99,11 @@ it("refuse un avatar qui n'est pas proposé", function (mixed $avatar) {
     expect(($this->choisir)($avatar)->getStatusCode())->toBe(400)
         ->and($this->marie->refresh()->photo)->toBeNull();
 })->with([
-    'inconnu' => ['dragon.svg'],
-    'autre dossier' => ['../slv_logo.webp'],
-    'vide' => [''],
-    'liste' => [['renard.svg']],
-]);
+            'inconnu' => ['dragon.svg'],
+            'autre dossier' => ['../slv_logo.webp'],
+            'vide' => [''],
+            'liste' => [['renard.svg']],
+        ]);
 
 it("demande d'être connecté pour choisir un avatar", function () {
     $_SESSION = [];
