@@ -29,12 +29,21 @@
 
             {% elseif champ.type == 'piece_jointe' %}
                 <input type="file" {% if champ.obligatoire %} required {% endif %}>
-
-            {% elseif champ.type == 'photo' %}
-                <input type="file" accept="image/*" {% if champ.obligatoire %} required {% endif %}>
             {% endif %}
-        </div>
+            
+
     {% endfor %}
+
+            <fieldset>
+            <legend>Groupes</legend>
+            {% for groupe in section.groupesActifs %}
+                <label>
+                    <input type="checkbox" value="{{ groupe.id }}">
+                    {{ groupe.nom }}
+                </label>
+            {% endfor %}
+            </fieldset>
+        </div>
 
     <button type="submit">Envoyer ma demande</button>
 </form>
