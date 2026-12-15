@@ -1,7 +1,8 @@
 <?php
+declare(strict_types=1);
+
 use App\Controllers\SectionController; 
 
-declare(strict_types=1);
 
 use App\Controllers\AccueilController;
 use Slim\App;
