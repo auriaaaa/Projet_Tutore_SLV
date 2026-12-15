@@ -14,7 +14,7 @@ class ConnexionController
 {
     public function afficher(Request $request, Response $response): Response
     {
-        if ($request->getAttribute('estConnecte') !== null) {
+        if ($request->getAttribute('utilisateur') !== null) {
             return $this->versAccueil($request, $response);
         }
 
@@ -25,7 +25,7 @@ class ConnexionController
 
     public function connecter(Request $request, Response $response): Response
     {
-        if ($request->getAttribute('estConnecte') !== null) {
+        if ($request->getAttribute('utilisateur') !== null) {
             return $this->versAccueil($request, $response);
         }
 
