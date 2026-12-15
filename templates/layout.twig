@@ -32,6 +32,7 @@
                             <div class="compte-menu">
                                 <a href="{{ url_for('profil') }}" {% if is_current_url('profil') %}aria-current="page"{% endif %}>Voir mon profil</a>
                                 <form method="post" action="{{ url_for('deconnexion') }}">
+                                    {% include '/csrf/_csrf.twig' %}
                                     <button type="submit">Se déconnecter</button>
                                 </form>
                             </div>
