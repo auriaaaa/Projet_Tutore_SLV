@@ -1,0 +1,132 @@
+@use 'variables' as *;
+@use 'placeholders' as *;
+@use 'mixins' as *;
+
+header {
+    padding: $espace * 2 $espace * 4;
+    border-bottom: 1px solid $bordure;
+
+    @include mobile {
+        padding: $espace $espace * 2;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: $espace;
+
+        #retour_accueil {
+            @extend %bouton-sombre;
+            text-decoration: none;
+        }
+
+        a:not(#retour_accueil) {
+            @extend %lien;
+        }
+
+        .nav-droite button {
+            font: inherit;
+
+            &:first-child {
+                @extend %bouton-clair;
+            }
+
+            &:last-child {
+                @extend %bouton-sombre;
+            }
+        }
+    }
+
+    #menu {
+        display: flex;
+        flex: 1;
+        justify-content: space-between;
+        align-items: center;
+        gap: $espace;
+
+        >div {
+            display: flex;
+            align-items: center;
+            gap: $espace;
+        }
+
+        @include mobile {
+            display: none;
+            flex: 0 0 100%;
+            flex-direction: column;
+            align-items: stretch;
+
+            &.ouvert {
+                display: flex;
+            }
+
+            >div {
+                flex-direction: column;
+                align-items: stretch;
+                gap: $espace * 0.5;
+            }
+
+            .nav-droite button {
+                text-align: center;
+            }
+        }
+    }
+
+    #btn-menu-mobile {
+        display: none;
+        padding: $espace * 0.5;
+        background: none;
+        border: 0;
+        cursor: pointer;
+
+        @include mobile {
+            display: block;
+        }
+    }
+
+    .burger,
+    .burger::before,
+    .burger::after {
+        display: block;
+        width: 1.6em;
+        height: 3px;
+        border-radius: 1em;
+        background: $noir;
+        transition: transform 0.3s ease-in-out, top 0.3s ease-in-out;
+    }
+
+    .burger {
+        position: relative;
+
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+        }
+
+        &::before {
+            top: -0.5em;
+        }
+
+        &::after {
+            top: 0.5em;
+        }
+    }
+
+    #btn-menu-mobile[aria-expanded='true'] .burger {
+        background: transparent;
+
+        &::before {
+            top: 0;
+            transform: rotate(45deg);
+        }
+
+        &::after {
+            top: 0;
+            transform: rotate(-45deg);
+        }
+    }
+}
