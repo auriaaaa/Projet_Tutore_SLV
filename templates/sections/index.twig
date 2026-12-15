@@ -1,0 +1,23 @@
+  {% extends 'layout.twig' %}
+
+  {% block titre %}Les sections{% endblock %}
+
+  {% block contenu %}
+      <h1>Les sections de l'association</h1>
+
+      <div class="sections">
+          {% for section in sections %}
+              <article class="section">
+                  <h2>{{ section.nom }}</h2>
+                  {% if section.encadrants is not empty %}
+                      <p>Encadrant : {% for e in section.encadrants %}{{ e.prenom }} {{ e.nom }}{{ not loop.last ?
+  ', ' }}{% endfor %}</p>
+                  {% endif %}
+                  <p>Adhésion {{ section.montant_annuel|number_format(2, ',', ' ') }} € / an</p>
+                  <a href="/sections/{{ section.id }}">Voir</a>
+              </article>
+          {% else %}
+              <p>Aucune section pour le moment.</p>
+          {% endfor %}
+      </div>
+  {% endblock %}
