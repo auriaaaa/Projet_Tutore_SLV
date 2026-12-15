@@ -71,7 +71,7 @@ class InscriptionController
             'date_naissance' => $naissance->format('Y-m-d'),
         ]);
 
-        $url = RouteContext::fromRequest($request)->getRouteParser()->urlFor('connexion');
-        return $response->withHeader('Location', $url)->withStatus(302);
+        //$url = RouteContext::fromRequest($request)->getRouteParser()->urlFor('connexion');
+        //return $response->withHeader('Location', $url)->withStatus(302);
     }
 }
