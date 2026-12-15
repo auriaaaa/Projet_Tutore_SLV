@@ -3,6 +3,43 @@
 {% block contenu %}
     <h1>{{ section.nom }}</h1>
     <p>{{ section.description }}</p>
+    <p>Adhésion à la section : {{section.montant_annuel}} / an</p>  
+    <p>Adhésion SLV : {{section.association.tarif_adhesion}} / an</p> 
+
+    {% if section.photo %}
+    <img src="/images/sections/{{ section.photo }}" alt="{{ section.nom }}">
+    {% else %}
+    <p>Pas de photo</p>
+    {% endif %} 
+    
+    {% if section.actif %}
+    <p>Section ouverte</p>
+    {% endif %}
+
+
+    <h3>Groupes et séances</h3>
+    {% for groupe in section.groupes %}
+        <p>
+            {{ groupe.nom }}
+            {% if groupe.jour %}
+                : {{ groupe.jour }} {{ groupe.heure_debut|slice(0, 5) }} - {{ groupe.heure_fin|slice(0, 5) }}
+            {% endif %}
+        </p>
+    {% else %}
+        <p>Aucun groupe pour le moment</p>
+    {% endfor %}
+
+    <h3>Responsables</h3>
+    {% for responsable in section.responsables %}
+        <p>{{ responsable.prenom }} {{ responsable.nom }}</p>
+    {% else %}
+        <p>Aucun responsable</p>
+    {% endfor %}
+
+    <h3>Encadrant</h3>
+    {% for encadrant in section.encadrants %}
+    <p>{{ encadrant.prenom }} {{ encadrant.nom }} ({{ encadrant.email }})</p>
+    {% endfor %}
 
 
 {% endblock %}
