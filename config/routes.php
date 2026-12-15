@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-use App\Controllers\SectionController; 
-use App\Controllers\ConnexionController; 
+use App\Controllers\SectionController;
+use App\Controllers\ConnexionController;
 
 
 use App\Controllers\AccueilController;
@@ -15,5 +15,6 @@ return function (App $app): void {
     $app->post('/inscription', [InscriptionController::class, 'creer']);
     $app->get('/connexion', [ConnexionController::class, 'afficher'])->setName('connexion');
     $app->post('/connexion', [ConnexionController::class, 'connecter']);
-    $app->get('/sections', [SectionController::class, 'index'])->setName('sections');   
+    $app->get('/sections', [SectionController::class, 'index'])->setName('sections');
+    $app->post('/deconnexion', [ConnexionController::class, 'deconnecter'])->setName('deconnexion');
 };

@@ -22,8 +22,17 @@
                     {% block nav_gauche %}{% endblock %}
                 </div>
                 <div class="nav-droite">
-                    {% block nav_droite %}{% endblock %}
-                </div>
+                {% block nav_droite %}
+                    {% if estConnecte %}
+                        <form method="post" action="{{ url_for('deconnexion') }}">
+                            <button type="submit">Se déconnecter</button>
+                        </form>
+                    {% else %}
+                        <a href="{{ url_for('connexion') }}" {% if is_current_url('connexion') %}aria-current="page"{% endif %}>Se connecter</a>
+                        <a href="{{ url_for('inscription') }}" {% if is_current_url('inscription') %}aria-current="page"{% endif %}>Créer un compte</a>
+                    {% endif %}
+                {% endblock %}
+            </div>
             </div>
         </nav>
     </header>
