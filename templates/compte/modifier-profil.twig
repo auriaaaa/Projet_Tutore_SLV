@@ -1,0 +1,69 @@
+{% extends 'layout.twig' %}
+
+{% block titre %}Modifier mon profil{% endblock %}
+
+{% block contenu %}
+<div class="profil">
+    <h1>Modifier mon profil</h1>
+
+    {% include 'composants/avatar.twig' with {personne: utilisateur} only %}
+    <p><a href="{{ url_for('avatar') }}">Changer d'avatar</a></p>
+
+    {% if erreurs %}
+        <ul role="alert">
+            {% for erreur in erreurs %}
+                <li>{{ erreur }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('modifierProfil') }}" novalidate>
+        <div>
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" type="text" value="{{ champs.nom }}" maxlength="80" autocomplete="family-name" required>
+        </div>
+        <div>
+            <label for="prenom">Prénom</label>
+            <input id="prenom" name="prenom" type="text" value="{{ champs.prenom }}" maxlength="80" autocomplete="given-name" required>
+        </div>
+        <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" value="{{ champs.email }}" maxlength="190" autocomplete="email" required>
+        </div>
+        <div>
+            <label for="telephone">Téléphone</label>
+            <input id="telephone" name="telephone" type="tel" value="{{ champs.telephone }}" autocomplete="tel">
+        </div>
+        <div>
+            <label for="adresse">Adresse</label>
+            <input id="adresse" name="adresse" type="text" value="{{ champs.adresse }}" maxlength="255" autocomplete="street-address">
+        </div>
+        <div>
+            <button type="submit">Enregistrer</button>
+            <a href="{{ url_for('profil') }}">Annuler</a>
+        </div>
+    </form>
+</div>
+
+{# Choix du pays pour le téléphone : même réglage qu'à l'inscription #}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/css/intlTelInput.css">
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/intlTelInput.min.js"></script>
+<script>
+(function () {
+    var champ = document.getElementById('telephone');
+    if (!champ || !window.intlTelInput) { return; }
+
+    var iti = window.intlTelInput(champ, {
+        initialCountry: 'fr',
+        separateDialCode: true,
+        utilsScript: 'https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/utils.js'
+    });
+
+    champ.form.addEventListener('submit', function () {
+        if (champ.value.trim() === '') { return; }
+        var numero = iti.getNumber();
+        if (numero) { champ.value = numero; }
+    });
+})();
+</script>
+{% endblock %}
