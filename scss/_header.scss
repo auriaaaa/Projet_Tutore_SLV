@@ -45,7 +45,8 @@ header {
             @extend %bouton-transition-scale;
         }
 
-        .nav-droite button {
+        .nav-droite button, 
+        .nav-droite a:last-of-type {
             font: inherit;
             @extend %bouton-sombre;
             @extend %bouton-transition-scale;
