@@ -1,0 +1,2 @@
+{# Avatar d'une personne. Utilisation : {% include 'composants/avatar.twig' with {personne: utilisateur} only %} #}
+<img class="avatar" src="{{ base_path() }}/images/{{ personne.photo ? 'avatars/' ~ personne.photo : 'avatar-defaut.svg' }}" alt="">
