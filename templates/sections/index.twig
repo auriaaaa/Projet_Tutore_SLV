@@ -5,6 +5,35 @@
   {% block contenu %}
       <h1>Les sections de l'association</h1>
 
+      <form class="filtres" method="get" action="{{ url_for('sections') }}">
+          <div class="champ">
+              <label for="recherche">Rechercher</label>
+              <input id="recherche" type="search" name="recherche" value="{{ filtres.recherche }}" placeholder="Nom de la section...">
+          </div>
+
+          <div class="champ">
+              <label for="association">Association</label>
+              <select id="association" name="association">
+                  <option value="">Toutes</option>
+                  {% for association in associations %}
+                      <option value="{{ association.id }}" {{ filtres.association == association.id ? 'selected' }}>{{ association.nom }}</option>
+                  {% endfor %}
+              </select>
+          </div>
+
+          <div class="champ">
+              <label for="categorie">Catégorie</label>
+              <select id="categorie" name="categorie">
+                  <option value="">Toutes</option>
+                  {% for categorie in categories %}
+                      <option value="{{ categorie.id }}" {{ filtres.categorie == categorie.id ? 'selected' }}>{{ categorie.nom }}</option>
+                  {% endfor %}
+              </select>
+          </div>
+
+          <button type="submit">Filtrer</button>
+      </form>
+
       <div class="sections">
           {% for section in sections %}
               <article class="section">
@@ -17,7 +46,7 @@
                   <a href="/sections/{{ section.id }}">Voir</a>
               </article>
           {% else %}
-              <p>Aucune section pour le moment.</p>
+              <p>Aucune section ne correspond à votre recherche.</p>
           {% endfor %}
       </div>
   {% endblock %}
