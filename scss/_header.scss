@@ -19,23 +19,38 @@ header {
 
         #retour_accueil {
             @extend %bouton-sombre;
+            @extend %bouton-transition-scale;
+        }
+
+        .nav-gauche a:not(#retour_accueil){     
+            font-size: 1em;
             text-decoration: none;
+            color: $gris;
+    
+            transition: color 0.3s ease-in-out;
+    
+            &[aria-current='page'] {
+                color: $noir;
+                font-weight: bold;
+            }
+    
+            &:hover {
+                text-decoration: underline
+            }
         }
 
-        a:not(#retour_accueil) {
-            @extend %lien;
-        }
-
-        .nav-droite button {
+        .nav-droite a {
             font: inherit;
+            @extend %bouton-clair;
+            @extend %bouton-transition-scale;
+        }
 
-            &:first-child {
-                @extend %bouton-clair;
-            }
-
-            &:last-child {
-                @extend %bouton-sombre;
-            }
+        .nav-droite button, 
+        .nav-droite a:last-of-type {
+            font: inherit;
+            @extend %bouton-sombre;
+            @extend %bouton-transition-scale;
+            
         }
     }
 

@@ -5,5 +5,83 @@
 @use 'mixins' as *;
 
 main {
-    max-width: $largeur-main;
+    padding: $espace * 2 $espace * 4;
+}
+
+h1 {
+    margin-bottom: 0.3em;
+}
+
+
+.filtres {
+    padding-top: $espace * 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    align-items: end;
+    gap: $espace $espace * 2;
+
+    @include mobile {
+        grid-template-columns: 1fr;
+    }
+
+    .champ {
+        display: flex;
+        flex-direction: column;
+        label {
+            color: $gris;
+            padding-bottom: $espace * 0.5;
+            font-size: 0.8em;
+        }
+
+        input,
+        select {
+            padding: $espace * 0.5 $espace;
+            border-radius: $arrondi;
+            border: 1px solid $bordure;
+            font: inherit;
+        }
+    }
+
+    button {
+        font: inherit;
+        padding: $espace * 0.5 $espace * 2;
+        @extend %bouton-sombre;
+        @extend %bouton-transition-scale;
+    }
+}
+
+.sections {
+    padding-top: $espace * 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
+    gap: $espace;
+
+    article {
+        padding: $espace;
+        border: 1px solid $bordure;
+        border-radius: $arrondi;
+
+        display: flex;
+        flex-direction: column;
+
+        .montant_adh {
+            margin-top: $espace;
+            color: $gris;
+        }
+
+        a {
+            text-align: center;
+            margin-top: $espace;
+            @extend %bouton-clair;
+            @extend %bouton-transition-vers-sombre;
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 16/6;
+            object-fit: cover;
+            border-radius: $arrondi;
+            margin-bottom: $espace;
+        }
+    }
 }
