@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use App\Controllers\SectionController; 
+use App\Controllers\ConnexionController; 
 
 
 use App\Controllers\AccueilController;
