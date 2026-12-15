@@ -4,6 +4,7 @@
 
   {% block contenu %}
       <h1>Les sections de l'association</h1>
+      <p>Choisissez une activité pour voir ses détails et y adhérer.</p>
 
       <form class="filtres" method="get" action="{{ url_for('sections') }}">
           <div class="champ">
@@ -36,13 +37,13 @@
 
       <div class="sections">
           {% for section in sections %}
-              <article class="section">
+              <article>
                   <h2>{{ section.nom }}</h2>
                   {% if section.encadrants is not empty %}
                       <p>Encadrant : {% for e in section.encadrants %}{{ e.prenom }} {{ e.nom }}{{ not loop.last ?
   ', ' }}{% endfor %}</p>
                   {% endif %}
-                  <p>Adhésion {{ section.montant_annuel|number_format(2, ',', ' ') }} € / an</p>
+                  <p class="montant_adh">Adhésion {{ section.montant_annuel|number_format(2, ',', ' ') }} € / an</p>
                   <a href="/sections/{{ section.id }}">Voir</a>
               </article>
           {% else %}
