@@ -1,0 +1,42 @@
+{% extends 'layout.twig' %}
+
+{% block contenu %}
+
+<form method="post" action="/sections/{{ section.id }}/adhesion">
+
+    {% for champ in section.champs %}
+        <div>
+            <label>
+                {{ champ.libelle }}{% if champ.obligatoire %} (*){% endif %}
+            </label>
+
+            {% if champ.type == 'texte' %}
+                <input type="text" {% if champ.obligatoire %} required {% endif %}>
+
+            {% elseif champ.type == 'telephone' %}
+                <input type="tel" {% if champ.obligatoire %} required {% endif %}>
+
+            {% elseif champ.type == 'date' %}
+                <input type="date" {% if champ.obligatoire %} required {% endif %}>
+
+            {% elseif champ.type == 'liste' %}
+                <select {% if champ.obligatoire %} required {% endif %}>
+                    <option value="">Choisissez..</option>
+                    {% for option in champ.options|split(';') %}
+                        <option value="{{ option|trim }}">{{ option }}</option>
+                    {% endfor %}
+                </select>
+
+            {% elseif champ.type == 'piece_jointe' %}
+                <input type="file" {% if champ.obligatoire %} required {% endif %}>
+
+            {% elseif champ.type == 'photo' %}
+                <input type="file" accept="image/*" {% if champ.obligatoire %} required {% endif %}>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    <button type="submit">Envoyer ma demande</button>
+</form>
+
+{% endblock %}
