@@ -15,7 +15,7 @@ use Slim\Routing\RouteContext;
 use Slim\Views\Twig;
 
 
-class Droit implements MiddlewareInterface
+class DroitMiddleware implements MiddlewareInterface
 {
     private function __construct(private string $niveau)
     {
@@ -77,7 +77,7 @@ class Droit implements MiddlewareInterface
         $id = RouteContext::fromRequest($request)->getRoute()?->getArgument('section_id');
 
         if ($id === null) {
-            throw new \LogicException("Droit::{$this->niveau}() : il manque {section_id} dans l'URL de la route.");
+            throw new \LogicException("DroitMiddleware::{$this->niveau}() : il manque {section_id} dans l'URL de la route.");
         }
 
         return Section::find($id) ?? throw new HttpNotFoundException($request);

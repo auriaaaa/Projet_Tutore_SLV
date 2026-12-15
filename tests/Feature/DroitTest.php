@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Middlewares\Droit;
+use App\Middlewares\DroitMiddleware as Droit;
 use App\Models\AdhesionSection;
 use App\Models\Affectation;
 use App\Models\Association;
@@ -20,12 +20,18 @@ beforeEach(function () {
     $this->tennis = Section::create(['association_id' => $slv->id, 'nom' => 'Tennis de table', 'montant_annuel' => 100]);
     $this->judo = Section::create(['association_id' => $slv->id, 'nom' => 'Judo', 'montant_annuel' => 100]);
 
-    $personne = fn (string $nom) => Utilisateur::create([
-        'nom' => $nom, 'prenom' => 'Test', 'email' => "$nom@test.fr",
-        'mot_de_passe' => 'x', 'date_naissance' => '1990-01-01',
+    $personne = fn(string $nom) => Utilisateur::create([
+        'nom' => $nom,
+        'prenom' => 'Test',
+        'email' => "$nom@test.fr",
+        'mot_de_passe' => 'x',
+        'date_naissance' => '1990-01-01',
     ]);
-    $role = fn (Utilisateur $u, Section $s, string $role, bool $actif = true) => Affectation::create([
-        'utilisateur_id' => $u->id, 'section_id' => $s->id, 'role' => $role, 'actif' => $actif,
+    $role = fn(Utilisateur $u, Section $s, string $role, bool $actif = true) => Affectation::create([
+        'utilisateur_id' => $u->id,
+        'section_id' => $s->id,
+        'role' => $role,
+        'actif' => $actif,
     ]);
 
     // Les rôles portent tous sur le tennis de table, sauf « responsable du judo »
@@ -40,7 +46,10 @@ beforeEach(function () {
         'admin' => $personne('admin'),
     ];
     AdhesionSection::inscrireDirectement(
-        $this->personnes['adhérent'], $this->tennis, '2026-2027', $this->personnes['responsable']
+        $this->personnes['adhérent'],
+        $this->tennis,
+        '2026-2027',
+        $this->personnes['responsable']
     );
     $role($this->personnes['encadrant'], $this->tennis, 'encadrant');
     $role($this->personnes['responsable'], $this->tennis, 'responsable');
@@ -83,17 +92,17 @@ it('donne accès aux bonnes personnes', function (?string $qui, int $profil, int
         ->and(($this->demander)($qui, 'POST', "/test/$tennis/paiements")->getStatusCode())->toBe($paiements, 'paiements')
         ->and(($this->demander)($qui, 'GET', '/test/comptes')->getStatusCode())->toBe($comptes, 'comptes');
 })->with([
-    //                        qui                    profil groupes paiements comptes
-    'non connecté' =>        [null,                  302,   302,    302,      302],
-    'compte désactivé' =>    ['compte désactivé',    302,   302,    302,      302],
-    'inscrit' =>             ['inscrit',             200,   403,    403,      403],
-    'adhérent' =>            ['adhérent',            200,   403,    403,      403],
-    'encadrant' =>           ['encadrant',           200,   200,    403,      403],
-    'responsable' =>         ['responsable',         200,   200,    200,      403],
-    'ancien responsable' =>  ['ancien responsable',  200,   403,    403,      403],
-    'responsable du judo' => ['responsable du judo', 200,   403,    403,      403],
-    'admin' =>               ['admin',               200,   200,    200,      200],
-]);
+            //                        qui                    profil groupes paiements comptes
+            'non connecté' => [null, 302, 302, 302, 302],
+            'compte désactivé' => ['compte désactivé', 302, 302, 302, 302],
+            'inscrit' => ['inscrit', 200, 403, 403, 403],
+            'adhérent' => ['adhérent', 200, 403, 403, 403],
+            'encadrant' => ['encadrant', 200, 200, 403, 403],
+            'responsable' => ['responsable', 200, 200, 200, 403],
+            'ancien responsable' => ['ancien responsable', 200, 403, 403, 403],
+            'responsable du judo' => ['responsable du judo', 200, 403, 403, 403],
+            'admin' => ['admin', 200, 200, 200, 200],
+        ]);
 
 it("renvoie vers la page de connexion quand on n'est pas connecté", function () {
     expect(($this->demander)(null, 'GET', '/test/profil')->getHeaderLine('Location'))->toBe('/connexion');
