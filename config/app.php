@@ -17,7 +17,7 @@ require __DIR__ . '/database.php';
 $app = AppFactory::create();
 
 $twig = Twig::create(__DIR__ . '/../templates');
-$twig->getEnvironment()->addGlobal('estConnecte', null);
+$twig->getEnvironment()->addGlobal('utilisateurConnecte', null);
 
 $app->add(TwigMiddleware::create($app, $twig));
 $app->add(new UtilisateurCourantMiddleware($twig));

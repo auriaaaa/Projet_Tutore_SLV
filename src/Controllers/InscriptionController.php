@@ -16,7 +16,7 @@ class InscriptionController
     // GET /inscription : affiche le formulaire
     public function afficher(Request $request, Response $response): Response
     {
-        if ($request->getAttribute('estConnecte') !== null) {
+        if ($request->getAttribute('utilisateur') !== null) {
             return $this->versAccueil($request, $response);
         }
         return Twig::fromRequest($request)->render($response, './compte/inscription-connexion.twig', ['mode' => 'inscription']);
@@ -25,7 +25,7 @@ class InscriptionController
     // POST /inscription : valide, hashe, enregistre
     public function creer(Request $request, Response $response): Response
     {
-        if ($request->getAttribute('estConnecte') !== null) {
+        if ($request->getAttribute('utilisateur') !== null) {
             return $this->versAccueil($request, $response);
         }
         $d = (array) $request->getParsedBody();

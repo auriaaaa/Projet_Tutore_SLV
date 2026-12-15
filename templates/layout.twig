@@ -23,7 +23,7 @@
                 </div>
                 <div class="nav-droite">
                 {% block nav_droite %}
-                    {% if estConnecte %}
+                    {% if utilisateurConnecte %}
                         <form method="post" action="{{ url_for('deconnexion') }}">
                             <button type="submit">Se déconnecter</button>
                         </form>

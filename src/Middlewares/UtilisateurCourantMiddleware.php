@@ -30,8 +30,8 @@ class UtilisateurCourantMiddleware implements MiddlewareInterface
             }
         }
 
-        $this->twig->getEnvironment()->addGlobal('estConnecte', $utilisateur);
+        $this->twig->getEnvironment()->addGlobal('utilisateurConnecte', $utilisateur);
 
-        return $handler->handle($request->withAttribute('estConnecte', $utilisateur));
+        return $handler->handle($request->withAttribute('utilisateur', $utilisateur));
     }
 }
