@@ -21,7 +21,5 @@ return function (App $app): void {
 
     $app->get('/sections', [SectionController::class, 'index'])->setName('sections');
     $app->post('/deconnexion', [ConnexionController::class, 'deconnecter'])->setName('deconnexion');
-
-    $app->get('/sections', [SectionController::class, 'index'])->setName('sections');   
 };
 
