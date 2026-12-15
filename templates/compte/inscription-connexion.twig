@@ -28,7 +28,7 @@
     {% endif %}
 
     <form method="post" action="{{ base_path() }}{{ inscription ? '/inscription' : '/connexion' }}" novalidate>
-
+    {% include 'csrf/_csrf.twig' %}
         {% if inscription %}
         <div>
             <div>
