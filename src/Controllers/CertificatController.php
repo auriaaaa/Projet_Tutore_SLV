@@ -6,8 +6,6 @@ use App\Models\CertificatMedical;
 use Carbon\Carbon;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use Slim\Exception\HttpNotFoundException;
-use Slim\Psr7\Stream;
 use Slim\Routing\RouteContext;
 use Slim\Views\Twig;
 
@@ -55,22 +53,6 @@ class CertificatController
         $url = RouteContext::fromRequest($request)->getRouteParser()->urlFor('profil');
 
         return $response->withHeader('Location', $url)->withStatus(302);
-    }
-
-    public function voir(Request $request, Response $response): Response
-    {
-        $certificat = $request->getAttribute('utilisateur')->dernierCertificat();
-        $chemin = __DIR__ . '/../../storage/' . $certificat?->fichier;
-
-        if (!is_file($chemin)) {
-            throw new HttpNotFoundException($request, 'Certificat introuvable.');
-        }
-
-        return $response
-            ->withHeader('Content-Type', mime_content_type($chemin))
-            ->withHeader('Content-Disposition', 'inline')
-            ->withHeader('X-Content-Type-Options', 'nosniff')
-            ->withBody(new Stream(fopen($chemin, 'rb')));
     }
 
     private function formulaire(Request $request, Response $response, ?string $erreur = null): Response
