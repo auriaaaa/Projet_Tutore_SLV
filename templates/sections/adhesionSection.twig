@@ -2,8 +2,13 @@
 
 {% block contenu %}
 
+<a href="/sections/{{section.id}}">Retour au descriptif</a>
+
+
+
 <form method="post" action="/sections/{{ section.id }}/adhesion/save">
 {% include 'csrf/_csrf.twig' %}
+
 
     {% for champ in section.champs %}
         <div>
