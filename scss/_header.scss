@@ -40,14 +40,14 @@ header {
         }
 
 
-        .nav-droite a {
+        .nav-droite > a {
             font: inherit;
             @extend %bouton-clair;
             @extend %bouton-transition-scale;
         }
 
-        .nav-droite button, 
-        .nav-droite a:last-of-type {
+        .nav-droite > button,
+        .nav-droite > a:last-of-type {
             font: inherit;
             @extend %bouton-sombre;
             @extend %bouton-transition-scale;
