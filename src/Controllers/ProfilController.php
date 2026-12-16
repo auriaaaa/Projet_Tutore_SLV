@@ -21,7 +21,7 @@ class ProfilController
 
         return Twig::fromRequest($request)->render($response, 'compte/profil.twig', [
             'utilisateur' => $utilisateur,
-            'certificat' => $utilisateur->certificats()->orderByDesc('date_depot')->orderByDesc('id')->first(),
+            'certificat' => $utilisateur->dernierCertificat,
         ]);
     }
 
