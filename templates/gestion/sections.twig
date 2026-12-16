@@ -1,0 +1,19 @@
+{% extends 'layout.twig' %}
+
+{% block titre %}Mes sections à gérer · SLV{% endblock %}
+
+{% block contenu %}
+    <section class="gestion-section">
+        <h1>Mes sections à gérer</h1>
+        <ul class="gestion-section-liste">
+            {% for section in sections %}
+                <li>
+                    <a href="{{ url_for('tableauDeBordSection', {section_id: section.id}) }}">{{ section.nom }}</a>
+                </li>
+            {% else %}
+                <li>Aucune section à gérer.</li>
+            {% endfor %}
+        </ul>
+        <a href="{{ url_for('sections') }}">Retour au catalogue des sections</a>
+    </section>
+{% endblock %}
