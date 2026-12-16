@@ -7,6 +7,7 @@
 <p>Cliquez sur une image pour la choisir.</p>
 
 <form class="choix-avatar" method="post" action="{{ url_for('avatar') }}">
+    {% include 'csrf/_csrf.twig' %}
     {% for fichier in avatars %}
         {% set nom = fichier|split('.')|first|capitalize %}
         <button type="submit" name="avatar" value="{{ fichier }}" {% if fichier == utilisateur.photo %}class="actuel" aria-current="true"{% endif %}>
