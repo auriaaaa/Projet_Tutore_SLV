@@ -161,7 +161,9 @@ class AdhesionSection extends Model
 
     public function totalPaye(): string
     {
-        $somme = $this->paiements_sum_montant ?? $this->paiements()->sum('montant');
+        $somme = array_key_exists('paiements_sum_montant', $this->attributes)
+            ? $this->paiements_sum_montant
+            : $this->paiements()->sum('montant');
 
         return number_format((float) $somme, 2, '.', '');
     }
