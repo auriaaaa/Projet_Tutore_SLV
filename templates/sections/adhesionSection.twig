@@ -3,6 +3,7 @@
 {% block contenu %}
 
 <form method="post" action="/sections/{{ section.id }}/adhesion/save">
+{% include 'csrf/_csrf.twig' %}
 
     {% for champ in section.champs %}
         <div>
