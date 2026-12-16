@@ -5,6 +5,7 @@
 @use 'placeholders' as *;
 @use 'mixins' as *;
 @use 'sections';
+@use 'gestion';
 
 main {
     padding: $espace * 2 $espace * 4;
