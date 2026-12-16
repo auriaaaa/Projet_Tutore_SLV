@@ -16,7 +16,8 @@ use Slim\App;
 return function (App $app): void {
     $app->get('/', [AccueilController::class, 'index'])->setName('accueil');
     $app->get('/sections/{id}', [DetailSectionController::class, 'show'])->setName('detailSection');
-    $app->get('/sections/{id}/adhesion', [AdhesionSectionController::class, 'show'])->setName('adhesionSection');
+    $app->get('/sections/{id}/adhesion', [AdhesionSectionController::class, 'show'])->setName('adhesionSection')->add(DroitMiddleware::connecte());;
+    $app->post('/sections/{id}/adhesion/save', [AdhesionSectionController::class, 'save'])->setName('adhesionSectionSave')->add(DroitMiddleware::connecte());;
 
     $app->get('/inscription', [InscriptionController::class, 'afficher'])->setName('inscription');
     $app->post('/inscription', [InscriptionController::class, 'creer']);
