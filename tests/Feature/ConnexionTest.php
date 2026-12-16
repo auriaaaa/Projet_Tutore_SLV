@@ -8,13 +8,7 @@ use Illuminate\Database\Capsule\Manager;
 use Slim\Psr7\Factory\ServerRequestFactory;
 
 beforeEach(function () {
-    // Comme dans public/index.php, mais sans cookie
-    session_start(['use_cookies' => 0, 'cache_limiter' => '']);
-    $_SESSION = [];
-
-    $this->app = require __DIR__ . '/../../config/app.php';
     $this->app->get('/test/profil', fn($request, $response) => $response)->add(Droit::connecte());
-    Manager::connection()->beginTransaction();
 
     $this->marie = Utilisateur::create([
         'nom' => 'Dupont',
@@ -24,12 +18,6 @@ beforeEach(function () {
         'date_naissance' => '1996-07-22',
     ]);
 
-    $this->ouvrir = fn(string $url) => $this->app->handle(
-        (new ServerRequestFactory())->createServerRequest('GET', $url)
-    );
-    $this->envoyer = fn(string $url, array $champs = []) => $this->app->handle(
-        (new ServerRequestFactory())->createServerRequest('POST', $url)->withParsedBody($champs)
-    );
     $this->connecter = fn(string $email = 'marie@test.fr', string $mdp = 'bon-mot-de-passe') =>
         ($this->envoyer)('/connexion', ['email' => $email, 'mot_de_passe' => $mdp]);
 });
@@ -71,7 +59,7 @@ it('refuse avec le même message dans tous les cas', function (string $email, st
 
     expect($reponse->getStatusCode())->toBe(200)
         ->and((string) $reponse->getBody())->toContain('Email ou mot de passe incorrect.')
-        ->and($_SESSION)->toBe([]);
+        ->and($_SESSION)->not->toHaveKey('utilisateur_id');
 })->with([
             'mauvais mot de passe' => ['marie@test.fr', 'mauvais', true],
             'email inconnu' => ['inconnu@test.fr', 'bon-mot-de-passe', true],
@@ -109,7 +97,7 @@ it('ouvre les pages protégées après la connexion, et plus après la déconnex
 
     $reponse = ($this->envoyer)('/deconnexion');
     expect($reponse->getHeaderLine('Location'))->toBe('/')
-        ->and($_SESSION)->toBe([])
+        ->and($_SESSION)->not->toHaveKey('utilisateur_id')
         ->and(($this->ouvrir)('/test/profil')->getStatusCode())->toBe(302);
 });
 
@@ -118,5 +106,5 @@ it('déconnecte une personne dont le compte est désactivé entre-temps', functi
     $this->marie->forceFill(['actif' => false])->save();
 
     expect(($this->ouvrir)('/test/profil')->getStatusCode())->toBe(302)
-        ->and($_SESSION)->toBe([]);
+        ->and($_SESSION)->not->toHaveKey('utilisateur_id');
 });

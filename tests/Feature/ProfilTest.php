@@ -4,48 +4,37 @@ declare(strict_types=1);
 
 use App\Models\CertificatMedical;
 use App\Models\Utilisateur;
-use Illuminate\Database\Capsule\Manager;
-use Slim\Psr7\Factory\ServerRequestFactory;
 
 beforeEach(function () {
-    $this->app = require __DIR__ . '/../../config/app.php';
-    Manager::connection()->beginTransaction();
-
-    $personne = fn (string $prenom, string $nom) => Utilisateur::create([
-        'nom' => $nom, 'prenom' => $prenom, 'email' => strtolower($prenom) . '@test.fr',
-        'mot_de_passe' => 'x', 'date_naissance' => '1996-07-22',
+    $personne = fn(string $prenom, string $nom) => Utilisateur::create([
+        'nom' => $nom,
+        'prenom' => $prenom,
+        'email' => strtolower($prenom) . '@test.fr',
+        'mot_de_passe' => 'x',
+        'date_naissance' => '1996-07-22',
     ]);
     $this->marie = $personne('Marie', 'Dupont');
     $this->paul = $personne('Paul', 'Durand');
 
-    $_SESSION = ['utilisateur_id' => $this->marie->id];
+    $_SESSION['utilisateur_id'] = $this->marie->id;
 
-    $this->page = fn (string $url = '/profil') => (string) $this->app->handle(
-        (new ServerRequestFactory())->createServerRequest('GET', $url)
-    )->getBody();
-
-    $this->choisir = fn (mixed $avatar) => $this->app->handle(
-        (new ServerRequestFactory())->createServerRequest('POST', '/profil/avatar')->withParsedBody(['avatar' => $avatar])
-    );
+    $this->page = fn(string $url = '/profil') => (string) ($this->ouvrir)($url)->getBody();
+    $this->choisir = fn(mixed $avatar) => ($this->envoyer)('/profil/avatar', ['avatar' => $avatar]);
 
     // Envoie un formulaire valide, sauf pour les champs précisés
-    $this->modifier = fn (array $champs = []) => $this->app->handle(
-        (new ServerRequestFactory())->createServerRequest('POST', '/profil/modifier')->withParsedBody($champs + [
-            'nom' => 'Martin', 'prenom' => 'Marie', 'email' => 'nouveau@test.fr',
-            'telephone' => '06 12 34 56 78', 'adresse' => '12 rue des Sports, 54000 Nancy',
-        ])
-    );
-});
-
-afterEach(function () {
-    Manager::connection()->rollBack();
-    $_SESSION = [];
+    $this->modifier = fn(array $champs = []) => ($this->envoyer)('/profil/modifier', $champs + [
+        'nom' => 'Martin',
+        'prenom' => 'Marie',
+        'email' => 'nouveau@test.fr',
+        'telephone' => '06 12 34 56 78',
+        'adresse' => '12 rue des Sports, 54000 Nancy',
+    ]);
 });
 
 it("renvoie à la connexion quand on n'est pas connecté", function () {
     $_SESSION = [];
 
-    $reponse = $this->app->handle((new ServerRequestFactory())->createServerRequest('GET', '/profil'));
+    $reponse = ($this->ouvrir)('/profil');
 
     expect($reponse->getStatusCode())->toBe(302)
         ->and($reponse->getHeaderLine('Location'))->toBe('/connexion');
@@ -75,15 +64,17 @@ it("n'affiche jamais les données de quelqu'un d'autre", function () {
 
 it('indique si le certificat est valide ou expiré', function (?string $validite, string $attendu) {
     CertificatMedical::create([
-        'utilisateur_id' => $this->marie->id, 'fichier' => 'c.pdf',
-        'date_depot' => '2020-09-12', 'date_validite' => $validite,
+        'utilisateur_id' => $this->marie->id,
+        'fichier' => 'c.pdf',
+        'date_depot' => '2020-09-12',
+        'date_validite' => $validite,
     ]);
 
     expect(($this->page)())->toContain($attendu);
 })->with([
-    'sans date de fin' => [null, 'Fourni le 12/09/2020'],
-    'expiré' => ['2021-09-12', 'Expiré depuis le 12/09/2021'],
-]);
+            'sans date de fin' => [null, 'Fourni le 12/09/2020'],
+            'expiré' => ['2021-09-12', 'Expiré depuis le 12/09/2021'],
+        ]);
 
 it('propose toutes les images du dossier et marque celle déjà choisie', function () {
     $this->marie->update(['photo' => 'panda.svg']);
@@ -110,11 +101,11 @@ it("refuse un avatar qui n'est pas proposé", function (mixed $avatar) {
     expect(($this->choisir)($avatar)->getStatusCode())->toBe(400)
         ->and($this->marie->refresh()->photo)->toBeNull();
 })->with([
-    'inconnu' => ['dragon.svg'],
-    'autre dossier' => ['../slv_logo.webp'],
-    'vide' => [''],
-    'liste' => [['renard.svg']],
-]);
+            'inconnu' => ['dragon.svg'],
+            'autre dossier' => ['../slv_logo.webp'],
+            'vide' => [''],
+            'liste' => [['renard.svg']],
+        ]);
 
 it("demande d'être connecté pour choisir un avatar", function () {
     $_SESSION = [];
@@ -135,9 +126,12 @@ it('enregistre les modifications et revient au profil', function () {
     expect($reponse->getStatusCode())->toBe(302)
         ->and($reponse->getHeaderLine('Location'))->toBe('/profil')
         ->and($this->marie->refresh()->only(['nom', 'prenom', 'email', 'telephone', 'adresse']))->toBe([
-            'nom' => 'Martin', 'prenom' => 'Marie', 'email' => 'nouveau@test.fr',
-            'telephone' => '0612345678', 'adresse' => '12 rue des Sports, 54000 Nancy',
-        ])
+                'nom' => 'Martin',
+                'prenom' => 'Marie',
+                'email' => 'nouveau@test.fr',
+                'telephone' => '0612345678',
+                'adresse' => '12 rue des Sports, 54000 Nancy',
+            ])
         ->and($this->paul->refresh()->nom)->toBe('Durand');
 });
 
@@ -159,15 +153,15 @@ it('refuse une valeur incorrecte sans rien enregistrer', function (array $champs
         ->and($this->marie->refresh()->nom)->toBe('Dupont')
         ->and($this->marie->email)->toBe('marie@test.fr');
 })->with([
-    'nom vide' => [['nom' => ' '], 'Nom et prénom obligatoires.'],
-    'prénom vide' => [['prenom' => ''], 'Nom et prénom obligatoires.'],
-    'nom trop long' => [['nom' => str_repeat('a', 81)], 'Nom ou prénom trop long'],
-    'email invalide' => [['email' => 'marie'], 'Email invalide.'],
-    "email de quelqu'un d'autre" => [['email' => 'PAUL@test.fr'], 'Cet email est déjà utilisé.'],
-    'téléphone invalide' => [['telephone' => 'abc'], 'Numéro de téléphone invalide.'],
-    'adresse trop longue' => [['adresse' => str_repeat('a', 256)], 'Adresse trop longue'],
-    'liste au lieu du texte' => [['nom' => ['x']], 'Nom et prénom obligatoires.'],
-]);
+            'nom vide' => [['nom' => ' '], 'Nom et prénom obligatoires.'],
+            'prénom vide' => [['prenom' => ''], 'Nom et prénom obligatoires.'],
+            'nom trop long' => [['nom' => str_repeat('a', 81)], 'Nom ou prénom trop long'],
+            'email invalide' => [['email' => 'marie'], 'Email invalide.'],
+            "email de quelqu'un d'autre" => [['email' => 'PAUL@test.fr'], 'Cet email est déjà utilisé.'],
+            'téléphone invalide' => [['telephone' => 'abc'], 'Numéro de téléphone invalide.'],
+            'adresse trop longue' => [['adresse' => str_repeat('a', 256)], 'Adresse trop longue'],
+            'liste au lieu du texte' => [['nom' => ['x']], 'Nom et prénom obligatoires.'],
+        ]);
 
 it("garde l'indicatif du pays dans le téléphone", function () {
     ($this->modifier)(['telephone' => '+32470123456']);
