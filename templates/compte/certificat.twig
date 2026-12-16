@@ -1,0 +1,28 @@
+{% extends 'layout.twig' %}
+
+{% block titre %}Déposer mon certificat médical{% endblock %}
+
+{% block contenu %}
+<h1>Déposer mon certificat médical</h1>
+
+{% if erreur %}
+    <p role="alert">{{ erreur }}</p>
+{% endif %}
+
+<form method="post" action="{{ url_for('certificat') }}" enctype="multipart/form-data">
+    {% include 'csrf/_csrf.twig' %}
+    <div>
+        <label for="certificat">PDF, JPG ou PNG, 5 Mo maximum</label>
+        <input id="certificat" name="certificat" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+    </div>
+    <button type="submit">Envoyer</button>
+    <a href="{{ url_for('profil') }}">Annuler</a>
+</form>
+
+<script>
+document.getElementById('certificat').addEventListener('change', function () {
+    var tropLourd = this.files[0] && this.files[0].size > 5 * 1024 * 1024;
+    this.setCustomValidity(tropLourd ? 'Fichier trop lourd (5 Mo maximum).' : '');
+});
+</script>
+{% endblock %}

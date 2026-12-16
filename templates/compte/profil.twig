@@ -32,6 +32,10 @@
         {% else %}
             <p>Expiré depuis le {{ certificat.date_validite|date('d/m/Y') }}</p>
         {% endif %}
+         <p><a href="{{ url_for('certificat') }}">Déposer mon certificat
+  médical</a></p>
+
+
     </section>
 </div>
 {% endblock %}
