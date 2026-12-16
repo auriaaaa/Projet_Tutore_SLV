@@ -9,6 +9,7 @@ use App\Controllers\AccueilController;
 use App\Controllers\DetailSectionController;
 use App\Controllers\InscriptionController;
 use App\Controllers\ProfilController;
+use App\Controllers\GestionSectionController;
 use App\Middlewares\DroitMiddleware;
 use Slim\App;
 
@@ -29,5 +30,10 @@ return function (App $app): void {
     $app->post('/profil/modifier', [ProfilController::class, 'enregistrer'])->add(DroitMiddleware::connecte());
     $app->get('/profil/avatar', [ProfilController::class, 'choisirAvatar'])->setName('avatar')->add(DroitMiddleware::connecte());
     $app->post('/profil/avatar', [ProfilController::class, 'enregistrerAvatar'])->add(DroitMiddleware::connecte());
+
+    $app->get('/gestion/sections', [GestionSectionController::class, 'index'])
+        ->setName('sectionsGerees')->add(DroitMiddleware::connecte());
+    $app->get('/gestion/sections/{section_id:[0-9]+}', [GestionSectionController::class, 'tableauDeBord'])
+        ->setName('tableauDeBordSection')->add(DroitMiddleware::encadrant());
 };
 
