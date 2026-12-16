@@ -14,6 +14,7 @@
       public function index(Request $request, Response $response): Response
       {
           $filtres = $request->getQueryParams();
+          $utilisateur = $request->getAttribute('utilisateur');
 
           $sections = Section::with('encadrants')
               ->where('actif', true)
@@ -28,6 +29,7 @@
               'associations' => Association::where('actif', true)->orderBy('nom')->get(),
               'categories' => Categorie::orderBy('nom')->get(),
               'filtres' => $filtres,
+              'peutGererSections' => $utilisateur !== null && Section::gerablesPar($utilisateur)->exists(),
           ]);
       }
   }
