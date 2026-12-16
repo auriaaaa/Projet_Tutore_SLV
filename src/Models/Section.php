@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Section extends Model {
@@ -42,6 +43,17 @@ class Section extends Model {
 
     public function adhesions(){ 
         return $this->hasMany(AdhesionSection::class); 
+    }
+
+    public function scopeGerablesPar(Builder $requete, Utilisateur $utilisateur): Builder
+    {
+        if ($utilisateur->est_admin) {
+            return $requete;
+        }
+
+        return $requete->whereHas('affectations', fn (Builder $affectations) => $affectations
+            ->whereBelongsTo($utilisateur)
+            ->rolesActifs(['encadrant', 'responsable']));
     }
 
         public function responsables()
