@@ -1,6 +1,7 @@
 @use 'base';
 @use 'header';
 @use 'compte';
+@use 'suivi';
 @use 'variables' as *;
 @use 'placeholders' as *;
 @use 'mixins' as *;
@@ -9,9 +10,50 @@
 
 main {
     padding: $espace * 2 $espace * 4;
+
+    @include mobile {
+        padding: $espace $espace * 2;
+    }
 }
 
 h1 {
     margin-bottom: 0.3em;
 }
 
+.carte {
+    padding: $espace;
+    border: 1px solid $bordure;
+    border-radius: $arrondi;
+
+    display: flex;
+    flex-direction: column;
+
+    span {
+        color: $gris;
+    }
+
+    strong {
+        font-size: 1.5em;
+    }
+
+    @include mobile {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+}
+
+
+.badge_clair {
+    border-radius: $arrondi;
+    padding: $espace * 0.2 $espace * 0.8;
+    background-color: $bordure;
+}
+
+.badge_sombre {
+    border-radius: $arrondi;
+    padding: 0 $espace * 0.5;
+    background-color: $noir;
+    color: $blanc;
+}

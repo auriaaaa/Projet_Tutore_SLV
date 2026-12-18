@@ -11,6 +11,7 @@ use App\Controllers\InscriptionController;
 use App\Controllers\CertificatController;
 use App\Controllers\ProfilController;
 use App\Controllers\GestionSectionController;
+use App\Controllers\SuiviAdhesionsController;
 use App\Middlewares\DroitMiddleware;
 use Slim\App;
 
@@ -37,6 +38,7 @@ return function (App $app): void {
     $app->get('/gestion/sections/{section_id:[0-9]+}', [GestionSectionController::class, 'tableauDeBord'])
         ->setName('tableauDeBordSection')->add(DroitMiddleware::encadrant());
 
+    $app->get('/suivi', [SuiviAdhesionsController::class, 'index'])->add(DroitMiddleware::connecte());
     $app->get('/profil/certificat', [CertificatController::class, 'afficher'])->setName('certificat')->add(DroitMiddleware::connecte());
     $app->post('/profil/certificat', [CertificatController::class, 'deposer'])->add(DroitMiddleware::connecte());
 };

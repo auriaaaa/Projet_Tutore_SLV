@@ -1,0 +1,25 @@
+@use 'variables' as *;
+@use 'placeholders' as *;
+@use 'mixins' as *;
+
+.suivi_recap {
+    margin: $espace 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    align-items: end;
+    gap: $espace $espace * 2;
+
+    @include mobile {
+        grid-template-columns: 1fr;
+    }
+}
+
+.suivi_adh .tableau,
+.suivi_historique .tableau {
+    margin: $espace 0;
+    @extend %tableau;
+
+    a {
+        @extend %bouton-sombre;
+    }
+}
