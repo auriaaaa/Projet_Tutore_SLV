@@ -10,6 +10,7 @@ use App\Controllers\DetailSectionController;
 use App\Controllers\InscriptionController;
 use App\Controllers\CertificatController;
 use App\Controllers\ProfilController;
+use App\Controllers\SuiviAdhesionsController;
 use App\Middlewares\DroitMiddleware;
 use Slim\App;
 
@@ -30,6 +31,8 @@ return function (App $app): void {
     $app->post('/profil/modifier', [ProfilController::class, 'enregistrer'])->add(DroitMiddleware::connecte());
     $app->get('/profil/avatar', [ProfilController::class, 'choisirAvatar'])->setName('avatar')->add(DroitMiddleware::connecte());
     $app->post('/profil/avatar', [ProfilController::class, 'enregistrerAvatar'])->add(DroitMiddleware::connecte());
+
+    $app->get('/suivi', [SuiviAdhesionsController::class, 'index'])->add(DroitMiddleware::connecte());
     $app->get('/profil/certificat', [CertificatController::class, 'afficher'])->setName('certificat')->add(DroitMiddleware::connecte());
     $app->post('/profil/certificat', [CertificatController::class, 'deposer'])->add(DroitMiddleware::connecte());
 };

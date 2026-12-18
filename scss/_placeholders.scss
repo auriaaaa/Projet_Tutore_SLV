@@ -1,4 +1,5 @@
 @use 'variables' as *;
+@use 'mixins' as *;
 
 %bouton {
     padding: $espace * 0.5 $espace;
@@ -33,5 +34,79 @@
 
     &:hover {
         @extend %bouton-sombre;
+    }
+}
+
+%tableau {
+    border-radius: $arrondi;
+    border: 1px solid $bordure;
+    overflow: hidden;
+
+    table {
+        width: 100%;
+    }
+
+    thead th {
+        color: $gris;
+        background-color: $fond-survol;
+        text-align: left;
+    }
+
+    tr {
+        th,
+        td {
+            padding: $espace;
+        }
+    }
+
+    tbody tr+tr {
+        border-top: 1px solid $bordure;
+    }
+
+    @include mobile {
+        border: none;
+        border-radius: 0;
+        overflow: visible;
+    
+        thead {
+            // masqué visuellement mais lisible par les lecteurs d'écran
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+        }
+    
+        table,
+        tbody,
+        tr,
+        td {
+            display: block;
+            width: 100%;
+        }
+    
+        tbody tr {
+            border: 1px solid $bordure;
+            border-radius: $arrondi;
+            margin-bottom: $espace * 0.5;
+            overflow: hidden;
+        }
+    
+        tbody tr+tr {
+            border-top: 1px solid $bordure;
+        }
+    
+        td {
+            display: flex;
+            justify-content: space-between;
+            gap: $espace;
+            text-align: right;
+    
+            &:not(.vide)::before {
+                content: attr(data-label);
+                color: $gris;
+                text-align: left;
+            }
+        }
     }
 }
