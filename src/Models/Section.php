@@ -66,4 +66,8 @@ class Section extends Model {
         return $this->hasMany(ChampFormulaire::class, "section_id")->where("actif", true)->orderBy("ordre");
     }
 
+    public function groupesActifs() {
+        return $this->hasMany(Groupe::class)->where('actif', true);
+    }
+
 }
