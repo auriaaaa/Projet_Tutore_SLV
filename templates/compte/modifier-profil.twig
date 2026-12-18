@@ -18,6 +18,7 @@
     {% endif %}
 
     <form method="post" action="{{ url_for('modifierProfil') }}" novalidate>
+        {% include 'csrf/_csrf.twig' %}
         <div>
             <label for="nom">Nom</label>
             <input id="nom" name="nom" type="text" value="{{ champs.nom }}" maxlength="80" autocomplete="family-name" required>

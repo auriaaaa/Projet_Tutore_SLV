@@ -12,10 +12,6 @@ use Illuminate\Database\Capsule\Manager;
 use Slim\Psr7\Factory\ServerRequestFactory;
 
 beforeEach(function () {
-    $this->app = require __DIR__ . '/../../config/app.php';
-    Manager::connection()->beginTransaction();
-    $_SESSION = [];
-
     $slv = Association::create(['nom' => 'SLV', 'tarif_adhesion' => 50]);
     $this->tennis = Section::create(['association_id' => $slv->id, 'nom' => 'Tennis de table', 'montant_annuel' => 100]);
     $this->judo = Section::create(['association_id' => $slv->id, 'nom' => 'Judo', 'montant_annuel' => 100]);
@@ -72,9 +68,16 @@ beforeEach(function () {
     $this->app->get('/test/comptes', $ok)->add(Droit::admin());
 
     $this->demander = function (?string $qui, string $methode, string $url) {
-        $_SESSION = $qui === null ? [] : ['utilisateur_id' => $this->personnes[$qui]->id];
+        $_SESSION = [];
+        $requete = $methode === 'POST'
+            ? requetePost($this->app, $url)
+            : (new ServerRequestFactory())->createServerRequest('GET', $url);
 
-        return $this->app->handle((new ServerRequestFactory())->createServerRequest($methode, $url));
+        if ($qui !== null) {
+            $_SESSION['utilisateur_id'] = $this->personnes[$qui]->id;
+        }
+
+        return $this->app->handle($requete);
     };
 });
 

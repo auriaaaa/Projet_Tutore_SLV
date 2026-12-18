@@ -12,31 +12,32 @@ use Slim\Psr7\Factory\ServerRequestFactory;
 
 // Chaque test tourne dans une transaction annulée à la fin : slv_test reste vide.
 beforeEach(function () {
-    $this->app = require __DIR__ . '/../../config/app.php';
-    Manager::connection()->beginTransaction();
-
     $this->slv = Association::create(['nom' => 'SLV', 'tarif_adhesion' => 50]);
     $this->autre = Association::create(['nom' => 'Association B', 'tarif_adhesion' => 40]);
     $this->danse = Categorie::create(['nom' => 'Danse']);
     $this->combat = Categorie::create(['nom' => 'Sport de combat']);
 
     $this->judo = Section::create([
-        'association_id' => $this->slv->id, 'categorie_id' => $this->combat->id,
-        'nom' => 'Judo', 'montant_annuel' => 100,
+        'association_id' => $this->slv->id,
+        'categorie_id' => $this->combat->id,
+        'nom' => 'Judo',
+        'montant_annuel' => 100,
     ]);
     Section::create([
-        'association_id' => $this->slv->id, 'categorie_id' => $this->danse->id,
-        'nom' => 'Danse de salon', 'montant_annuel' => 70.5,
+        'association_id' => $this->slv->id,
+        'categorie_id' => $this->danse->id,
+        'nom' => 'Danse de salon',
+        'montant_annuel' => 70.5,
     ]);
     Section::create([
-        'association_id' => $this->autre->id, 'categorie_id' => $this->combat->id,
-        'nom' => 'Boxe', 'montant_annuel' => 45,
+        'association_id' => $this->autre->id,
+        'categorie_id' => $this->combat->id,
+        'nom' => 'Boxe',
+        'montant_annuel' => 45,
     ]);
 
     $this->page = function (array $filtres = []): string {
-        $requete = (new ServerRequestFactory())
-            ->createServerRequest('GET', '/sections?' . http_build_query($filtres));
-        $reponse = $this->app->handle($requete);
+        $reponse = ($this->ouvrir)('/sections?' . http_build_query($filtres));
         expect($reponse->getStatusCode())->toBe(200);
 
         return (string) $reponse->getBody();
@@ -48,10 +49,6 @@ beforeEach(function () {
 
         return $noms[1];
     };
-});
-
-afterEach(function () {
-    Manager::connection()->rollBack();
 });
 
 it('affiche les sections par ordre alphabétique', function () {
@@ -72,12 +69,17 @@ it('affiche le montant avec deux chiffres après la virgule', function () {
 
 it("affiche l'encadrant seulement s'il est encore actif", function (bool $actif) {
     $camille = Utilisateur::create([
-        'nom' => 'Laurent', 'prenom' => 'Camille', 'email' => 'camille@test.fr',
-        'mot_de_passe' => 'x', 'date_naissance' => '1992-01-20',
+        'nom' => 'Laurent',
+        'prenom' => 'Camille',
+        'email' => 'camille@test.fr',
+        'mot_de_passe' => 'x',
+        'date_naissance' => '1992-01-20',
     ]);
     Affectation::create([
-        'utilisateur_id' => $camille->id, 'section_id' => $this->judo->id,
-        'role' => 'encadrant', 'actif' => $actif,
+        'utilisateur_id' => $camille->id,
+        'section_id' => $this->judo->id,
+        'role' => 'encadrant',
+        'actif' => $actif,
     ]);
 
     expect(str_contains(($this->page)(), 'Encadrant : Camille Laurent'))->toBe($actif);
