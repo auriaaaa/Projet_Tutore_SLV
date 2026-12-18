@@ -13,6 +13,7 @@ use App\Models\Section;
 use App\Models\AdhesionAssociation;
 use App\Models\AdhesionSection;
 use App\Models\ReponseChamp;
+use App\Models\Saison;
 
 
 class AdhesionSectionController
@@ -41,7 +42,7 @@ class AdhesionSectionController
         }
 
         $donnees = $request->getParsedBody();
-        $saison = $this->saisonCourante();
+        $saison = Saison::courante();
         
 
             AdhesionAssociation::firstOrCreate(
@@ -73,19 +74,6 @@ class AdhesionSectionController
         return $this->versAccueil($request, $response, 'accueil');
     }
     
-
-    private function saisonCourante(): string
-    {
-        $annee = (int) date('Y');   
-        $mois  = (int) date('n');   
-
-        if ($mois >= 9) {
-            return $annee . '-' . ($annee+1);   
-        }
-
-        return ($annee-1) . '-' . $annee;
-    }
-
      private function versAccueil(Request $request, Response $response): Response
     {
         $url = RouteContext::fromRequest($request)->getRouteParser()->urlFor('accueil');
