@@ -1,7 +1,7 @@
 {% extends 'layout.twig' %}
 
 {% block contenu %}
-<a href="/sections">← Retour aux sections</a>
+<a href="/sections">Retour aux sections</a>
     <h1>{{ section.nom }}</h1>
     <p>{{ section.description }}</p>
     <p>Adhésion à la section : {{section.montant_annuel}}€ / an</p>  
@@ -43,6 +43,8 @@
     {% for encadrant in section.encadrants %}
     <p>{{ encadrant.prenom }} {{ encadrant.nom }} ({{ encadrant.email }})</p>
     {% endfor %}
+
+    <a href="/sections/{{section.id}}/adhesion">S'adhérer</a>
 
 
 {% endblock %}

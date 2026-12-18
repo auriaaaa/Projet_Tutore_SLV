@@ -18,9 +18,10 @@
 
 <h3><a href="/sections">Trouver l'activité qui me ressemble</a></h3>
 
-<h3><a href="/inscription">Rejoindre l'aventure</a></h3>
-<p><u><a href="/connexion">Déjà adhérent ? Retrouvez votre espace</a></u></p>
-
+{% if not utilisateurConnecte %}
+    <h3><a href="/inscription">Rejoindre l'aventure</a></h3>
+    <p><u><a href="/connexion">Déjà adhérent ? Retrouvez votre espace</a></u></p>
+{% endif %}
 
 
 {% endblock %}
