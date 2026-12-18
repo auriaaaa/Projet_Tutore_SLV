@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Utilisateur extends Model
 {
@@ -54,12 +55,19 @@ class Utilisateur extends Model
         return $this->hasMany(CertificatMedical::class, 'utilisateur_id');
     }
 
+    public function dernierCertificat(): HasOne
+    {
+        return $this->certificats()->one()->ofMany([
+            'date_depot' => 'max',
+            'id' => 'max',
+        ]);
+    }
+
     public function aRoleDansSection(Section $section, array $roles): bool
     {
         return $this->est_admin || $this->affectations()
             ->where('section_id', $section->id)
-            ->whereIn('role', $roles)
-            ->where('actif', true)
+            ->rolesActifs($roles)
             ->exists();
     }
 }

@@ -1,0 +1,114 @@
+@use "variables" as *;
+@use "placeholders" as *;
+@use "mixins" as *;
+
+.acces-gestion {
+    margin-top: $espace;
+}
+
+.gestion-section {
+    display: grid;
+    gap: $espace;
+    max-width: 76rem;
+    margin-inline: auto;
+
+    a {
+        color: inherit;
+        text-underline-offset: 0.18em;
+    }
+
+    .gestion-section-entete,
+    .gestion-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $espace * 0.75;
+    }
+
+    .gestion-section-entete {
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .gestion-section-liste {
+        margin: 0;
+        padding-inline-start: $espace * 1.5;
+
+        li + li {
+            margin-top: $espace * 0.5;
+        }
+    }
+
+    .gestion-indicateurs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+        gap: $espace;
+        margin: 0;
+
+        div {
+            border: 1px solid $bordure;
+            border-radius: $arrondi;
+            padding: $espace;
+        }
+
+        dd {
+            margin: $espace * 0.25 0 0;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+    }
+
+    .gestion-actions {
+        margin-top: $espace * 0.5;
+
+        button {
+            @extend %bouton-clair;
+            border-color: $bordure;
+            color: $gris;
+            font: inherit;
+        }
+    }
+
+    .gestion-filtres {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: $espace;
+        padding-top: 0;
+
+        .champ {
+            flex: 1 1 10rem;
+            min-width: 0;
+        }
+    }
+
+    .gestion-tableau {
+        overflow-x: auto;
+        border: 1px solid $bordure;
+        border-radius: $arrondi;
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: $espace * 0.75 $espace;
+        }
+
+        thead {
+            background: $fond-survol;
+        }
+
+        tbody tr {
+            border-top: 1px solid $bordure;
+        }
+    }
+}
+
+@include mobile {
+    main:has(> .gestion-section) {
+        padding-inline: $espace;
+    }
+}

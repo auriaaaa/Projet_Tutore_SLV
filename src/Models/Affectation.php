@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Affectation extends Model {
@@ -15,6 +16,11 @@ class Affectation extends Model {
         'actif'    => 'boolean',
         'date_fin' => 'date',
     ];
+
+    public function scopeRolesActifs(Builder $requete, array $roles): Builder
+    {
+        return $requete->where('actif', true)->whereIn('role', $roles);
+    }
 
     public function utilisateur(){
         return $this->belongsTo(Utilisateur::class);

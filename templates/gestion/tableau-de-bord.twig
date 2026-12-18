@@ -1,0 +1,110 @@
+{% extends 'layout.twig' %}
+
+{% block titre %}{{ section.nom }} · Tableau de bord · SLV{% endblock %}
+
+{% block contenu %}
+    <section class="gestion-section">
+        <div class="gestion-section-entete">
+            <div>
+                <h1>{{ section.nom }}</h1>
+                <p>{{ responsable ? 'Tableau de bord de la section' : 'Liste des adhérents · Vue encadrant' }}</p>
+            </div>
+            <a href="{{ url_for('sectionsGerees') }}">Changer de section</a>
+        </div>
+
+        {% if responsable %}
+            <dl class="gestion-indicateurs" aria-label="Indicateurs de la saison">
+                <div><dt>Adhérents</dt><dd>{{ indicateurs.inscrits }}</dd></div>
+                <div><dt>Désinscrits</dt><dd>{{ indicateurs.desinscrits }}</dd></div>
+                <div><dt>Certificats manquants ou expirés</dt><dd>{{ indicateurs.certificatsManquants }}</dd></div>
+                <div><dt>Reste à payer</dt><dd>{{ indicateurs.reste|number_format(2, ',', ' ') }} €</dd></div>
+            </dl>
+        {% endif %}
+
+        <div>
+            <p id="gestion-actions-a-venir">Actions de gestion</p>
+            <div class="gestion-actions" role="group" aria-labelledby="gestion-actions-a-venir">
+                <button type="button" disabled>Inscrire / désinscrire</button>
+                <button type="button" disabled>Gérer les groupes</button>
+                {% if responsable %}
+                {# A faire plus tard car pas ma fonctionnalité pour l'instant #}
+                    <button type="button" disabled>Traiter les demandes</button>
+                    <button type="button" disabled>Vérifier les certificats</button>
+                    <button type="button" disabled>Paramétrer le formulaire</button>
+                    <button type="button" disabled>Enregistrer un paiement</button>
+                    <button type="button" disabled>Modifier la section</button>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if saisons is not empty %}
+            <form class="filtres gestion-filtres" method="get" action="{{ url_for('tableauDeBordSection', {section_id: section.id}) }}">
+                <div class="champ">
+                    <label for="gestion-saison">Saison</label>
+                    <select id="gestion-saison" name="saison">
+                        {% for option in saisons %}
+                            <option value="{{ option }}" {{ option == saison ? 'selected' }}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="champ">
+                    <label for="gestion-recherche">Rechercher un adhérent</label>
+                    <input id="gestion-recherche" type="search" name="recherche" value="{{ recherche }}" placeholder="Nom, prénom…">
+                </div>
+                <div class="champ">
+                    <label for="gestion-groupe">Groupe</label>
+                    <select id="gestion-groupe" name="groupe">
+                        <option value="">Tous</option>
+                        {% for option in groupes %}
+                            <option value="{{ option.id }}" {{ option.id == groupe ? 'selected' }}>{{ option.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% if responsable %}
+                    <div class="champ">
+                        <label for="gestion-statut">Statut</label>
+                        <select id="gestion-statut" name="statut">
+                            <option value="">Tous</option>
+                            {% for valeur, libelle in statuts %}
+                                <option value="{{ valeur }}" {{ valeur == statut ? 'selected' }}>{{ libelle }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                {% endif %}
+                <button type="submit">Filtrer</button>
+            </form>
+        {% endif %}
+
+        <h2 id="gestion-adhesions">Adhésions{% if saison %} · {{ saison }}{% endif %}</h2>
+        {% if lignes is empty %}
+            <p>{{ saison ? 'Aucune adhésion ne correspond aux filtres.' : 'Aucune adhésion à afficher.' }}</p>
+        {% else %}
+            <div class="gestion-tableau" role="region" aria-labelledby="gestion-adhesions" tabindex="0">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Adhérent</th>
+                            <th scope="col">Groupes</th>
+                            <th scope="col">Certificat</th>
+                            <th scope="col">Statut</th>
+                            {% if responsable %}<th scope="col">Paiement</th>{% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ligne in lignes %}
+                            <tr>
+                                <th scope="row">{{ ligne.prenom }} {{ ligne.nom }}</th>
+                                <td>
+                                    {% for groupe in ligne.groupes %}{{ groupe.nom }}{{ not loop.last ? ', ' }}{% else %}—{% endfor %}
+                                </td>
+                                <td>{{ ligne.certificat }}</td>
+                                <td>{{ statuts[ligne.statut] }}</td>
+                                {% if responsable %}<td>{{ ligne.paiement|default('—') }}</td>{% endif %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}
