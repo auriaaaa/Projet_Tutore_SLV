@@ -8,6 +8,7 @@ use App\Controllers\ConnexionController;
 use App\Controllers\AccueilController;
 use App\Controllers\DetailSectionController;
 use App\Controllers\InscriptionController;
+use App\Controllers\CertificatController;
 use App\Controllers\ProfilController;
 use App\Controllers\GestionSectionController;
 use App\Middlewares\DroitMiddleware;
@@ -35,5 +36,8 @@ return function (App $app): void {
         ->setName('sectionsGerees')->add(DroitMiddleware::connecte());
     $app->get('/gestion/sections/{section_id:[0-9]+}', [GestionSectionController::class, 'tableauDeBord'])
         ->setName('tableauDeBordSection')->add(DroitMiddleware::encadrant());
+
+    $app->get('/profil/certificat', [CertificatController::class, 'afficher'])->setName('certificat')->add(DroitMiddleware::connecte());
+    $app->post('/profil/certificat', [CertificatController::class, 'deposer'])->add(DroitMiddleware::connecte());
 };
 
